@@ -1528,6 +1528,9 @@
     Sorteo.cruces(box, {
       bombos: [b1, b2], nombres: nombres, esperan: r.esperan, choca: mismoPais,
       manual: !!cfg.manualKO,
+      /* los que esperan no se colocan a dedo: se sortea también la ronda
+         siguiente, con los ganadores todavía por conocer */
+      sorteaEsperan: !cfg.unaRonda,
       titulo: 'Sorteo del cuadro',
       sub: cfg.name + ' · ' + equipos.length + ' equipos' +
         (r.esperan.length ? ' · ' + r.esperan.length + ' esperan a la segunda ronda' : ''),
@@ -1538,11 +1541,12 @@
 
   /* Una copa: se sortea el cuadro y sólo entonces se juega. */
   function montaCuadro(box, equipos, cfg, vista) {
-    sorteoCuadro(box, equipos, cfg, function (campo, esperan) {
+    sorteoCuadro(box, equipos, cfg, function (campo, esperan, plan) {
       var R = Runner.knockout(esperan.concat(campo), {
         name: cfg.name, legs: cfg.legs, neutral: cfg.neutral, unaRonda: cfg.unaRonda,
         ordenFijo: true,
         byesFijos: esperan.length ? esperan : null,
+        planSegunda: plan || null,
         nombrePrimera: esperan.length ? (cfg.nombrePrimera || 'Ronda previa') : null
       });
       if (cfg.tras) cfg.tras(R);
@@ -1574,14 +1578,14 @@
     box.insertBefore(caja, box.firstChild);
     Sorteo.cruces(caja, {
       bombos: [b1, b2], nombres: nombres, esperan: esperan, choca: choca,
-      manual: !!manual,
+      manual: !!manual, sorteaEsperan: true,
       titulo: 'Sorteo de las eliminatorias',
       sub: nom + ' · ' + juegan.length + ' equipos' +
-        (esperan.length ? ' · ' + esperan.length + ' ya esperan' : ''),
+        (esperan.length ? ' · ' + esperan.length + ' esperan a la ronda siguiente' : ''),
       boton: 'Jugar las eliminatorias',
-      onListo: function (campo) {
+      onListo: function (campo, esp, plan) {
         if (caja.parentNode) caja.parentNode.removeChild(caja);
-        R.seguirKO(esperan.concat(campo), esperan.length ? esperan : null, true);
+        R.seguirKO(esperan.concat(campo), esperan.length ? esperan : null, true, plan);
         repinta();
       }
     });
@@ -2072,15 +2076,15 @@
   };
   $('#bldAddAll').onclick = function () {
     Picker.league({
-      title: 'Añadir una liga entera',
-      onPick: function (lid) { LG[lid].teams.forEach(addTeam); drawBuilder(); }
+      title: 'Añadir una liga o confederación entera',
+      onPick: function (lid) { Picker.teamsOf(lid).forEach(addTeam); drawBuilder(); }
     });
   };
   $('#bldAddTop').onclick = function () {
     Picker.league({
-      title: 'Añadir los 8 mejores de una liga',
+      title: 'Añadir los 8 mejores',
       onPick: function (lid) {
-        LG[lid].teams.slice().sort(function (a, b) { return b.ovr - a.ovr; }).slice(0, 8).forEach(addTeam);
+        Picker.teamsOf(lid).sort(function (a, b) { return b.ovr - a.ovr; }).slice(0, 8).forEach(addTeam);
         drawBuilder();
       }
     });

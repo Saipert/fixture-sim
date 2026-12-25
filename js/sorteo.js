@@ -6,7 +6,11 @@
    torneos creados por el usuario.
 
      Sorteo.grupos(caja, { campo, nGrupos, titulo, sub, onListo })
-     Sorteo.cruces(caja, { bombos, nombres, esperan, titulo, sub, onListo })
+     Sorteo.cruces(caja, { bombos, nombres, esperan, sorteaEsperan, titulo,
+                           sub, onListo })
+       con sorteaEsperan los que esperan entran en un segundo sorteo contra
+       los ganadores por conocer, y onListo recibe un tercer argumento con
+       esos cruces: Runner los usa para armar la ronda siguiente
      Sorteo.reparteBye(equipos)   -> { esperan, juegan }
    ========================================================================= */
 (function (global) {
@@ -38,6 +42,48 @@
       crest(t, 18) + '<span>' + esc(t.n) + '</span>' +
       (cola ? '<small>' + esc(cola) + '</small>' : '') + '</div>';
   }
+  /* ---------------------------------------------------------------
+     LA SEGUNDA RONDA TAMBIÉN SE SORTEA
+     Los que esperan no se colocan a dedo: entran en un segundo sorteo
+     junto a los ganadores que todavía no se conocen. Esas bolas salen
+     como «GP 3», el ganador del tercer partido de la ronda anterior.
+     --------------------------------------------------------------- */
+  function fichaGP(i) { return { gp: i, n: 'Ganador partido ' + (i + 1) }; }
+  function esGP(t) { return !!(t && t.gp != null); }
+  function bolaGP(t) { return '<span class="gpbola">GP' + (t.gp + 1) + '</span>'; }
+  function lineaX(t, clase) {
+    if (!esGP(t)) return linea(t, clase, String(t.ovr || ''));
+    return '<div class="drawline gpline' + (clase ? ' ' + clase : '') + '">' +
+      bolaGP(t) + '<span>' + esc(t.n) + '</span></div>';
+  }
+  function ladoX(t, der) {
+    var cuerpo = esGP(t)
+      ? (der ? '<b>' + esc(t.n) + '</b>' + bolaGP(t) : bolaGP(t) + '<b>' + esc(t.n) + '</b>')
+      : (der ? '<b>' + esc(t.n) + '</b>' + crest(t, 22) : crest(t, 22) + '<b>' + esc(t.n) + '</b>');
+    return '<span class="so-eq' + (der ? ' der' : '') + '">' + cuerpo + '</span>';
+  }
+  function filaCruce(par, i, mp) {
+    return '<div class="socruce"' + (mp ? ' data-mp="' + mp + '"' : '') + '>' +
+      '<span class="so-num">' + (i + 1) + '</span>' +
+      ladoX(par[0], false) + '<em>vs</em>' + ladoX(par[1], true) +
+      (mp ? '<em>✕</em>' : '') + '</div>';
+  }
+  /* Dos de los que esperaban no se cruzan entre sí: son los cabezas de
+     serie de la ronda. Y tampoco valen dos ganadores juntos si eso deja
+     luego a dos de los que esperaban sin más rival que ellos mismos, que
+     es lo que pasaba con ocho y ocho. */
+  function malPar2(a, b, resto) {
+    if (!esGP(a) && !esGP(b)) return true;
+    var nb = 0, ng = 0;
+    (resto || []).forEach(function (x) {
+      if (x === b) return;
+      if (esGP(x)) ng++; else nb++;
+    });
+    return nb > ng;
+  }
+  /* el que esperaba cierra la eliminatoria en casa, así que va el segundo */
+  function ordenaPar2(a, b) { return (!esGP(a) && esGP(b)) ? [b, a] : [a, b]; }
+
   /* el mando de arriba: sacar una bola, terminar el sorteo o empezar a jugar */
   function barra(hecho, quedan, aviso, boton, nombres) {
     return '<div class="toolbar so-bar">' +
@@ -165,42 +211,66 @@
 
   function crucesManual(caja, opts) {
     var esperan = (opts.esperan || []).slice();
+    var sorteaEsperan = !!opts.sorteaEsperan && esperan.length > 0;
     var campo = opts.bombos[0].concat(opts.bombos[1]).sort(function (a, b) { return (b.ovr || 0) - (a.ovr || 0); });
     var pool = campo.slice(), hechos = [], sel = null;
+    var etapa = 1, pool2 = [], hechos2 = [], sel2 = null;
 
+    function arranca2() {
+      pool2 = hechos.map(function (_, i) { return fichaGP(i); }).concat(esperan);
+      hechos2 = []; sel2 = null; etapa = 2;
+    }
     function azar() {
       var m = baraja(pool.slice());
       while (m.length > 1) hechos.push([m.shift(), m.shift()]);
       pool = m; sel = null;
     }
+    function azar2() {
+      var m = baraja(pool2.slice());
+      while (m.length > 1) {
+        var a = m.shift(), j = 0;
+        while (j < m.length - 1 && malPar2(a, m[j], m)) j++;
+        if (malPar2(a, m[j], m)) j = 0;
+        var b = m.splice(j, 1)[0];
+        hechos2.push(ordenaPar2(a, b));
+      }
+      pool2 = m; sel2 = null;
+    }
     function pinta() {
-      var listo = pool.length < 2;
+      if (etapa === 1 && sorteaEsperan && pool.length < 2 && hechos.length) arranca2();
+      var dos = etapa === 2;
+      var listo = dos ? pool2.length < 2 : pool.length < 2;
+      var urnaPool = dos ? pool2 : pool, elegido = dos ? sel2 : sel;
       caja.innerHTML = '<div class="card so-card wcdraw"><h3>' +
         esc((opts.titulo || 'Cuadro') + ' · a mano') + ' <small>' +
-        esc(opts.sub || (campo.length + ' equipos')) + '</small></h3>' +
+        esc(dos ? 'Segunda ronda · los que esperaban entran en el sorteo' : (opts.sub || (campo.length + ' equipos'))) + '</small></h3>' +
         barraManual(listo, !listo, opts.boton,
-          sel ? 'Ahora toca su rival: ' + sel.n + ' será el local de la ida.' :
-            'Toca un equipo y luego su rival. ' + pool.length + ' sin cruzar.') +
+          elegido ? 'Ahora toca su rival: ' + elegido.n + ' será el local de la ida.' :
+            'Toca un equipo y luego su rival. ' + urnaPool.length + ' sin cruzar.') +
         '<div class="drawsplit"><div class="drawcol pots-col"><h4 class="drawhd">Sin cruzar</h4><div class="pots">' +
-        '<div class="potbox now"><h4>Equipos<small>' + pool.length + ' por colocar</small></h4>' +
-        (pool.length ? pool.map(function (t, i) {
-          return '<div class="sw-eq" data-mp="p|' + i + '">' + linea(t, sel === t ? 'sw-sel' : '', String(t.ovr || '')) + '</div>';
+        '<div class="potbox now"><h4>' + (dos ? 'Segunda ronda' : 'Equipos') + '<small>' + urnaPool.length + ' por colocar</small></h4>' +
+        (urnaPool.length ? urnaPool.map(function (t, i) {
+          return '<div class="sw-eq" data-mp="' + (dos ? 'r|' : 'p|') + i + '">' + lineaX(t, elegido === t ? 'sw-sel' : '') + '</div>';
         }).join('') : '<p class="hint">Todos cruzados</p>') + '</div>' +
-        (esperan.length ? '<div class="potbox"><h4>Ya esperan<small>' + esperan.length + '</small></h4>' +
+        (esperan.length && !dos ? '<div class="potbox"><h4>Ya esperan<small>' + esperan.length + '</small></h4>' +
           esperan.map(function (t) { return linea(t, 'done'); }).join('') + '</div>' : '') +
         '</div></div>' +
         '<div class="drawcol groups-col"><h4 class="drawhd">Eliminatorias</h4><div class="socruces">' +
-        (hechos.length ? hechos.map(function (p, i) {
-          return '<div class="socruce" data-mp="q|' + i + '"><span class="so-num">' + (i + 1) + '</span>' +
-            '<span class="so-eq">' + crest(p[0], 22) + '<b>' + esc(p[0].n) + '</b></span>' +
-            '<em>vs</em>' +
-            '<span class="so-eq der"><b>' + esc(p[1].n) + '</b>' + crest(p[1], 22) + '</span>' +
-            '<em>✕</em></div>';
-        }).join('') : '<p class="hint">Todavía no has armado ningún cruce.</p>') +
-        '</div></div></div></div>';
+        (hechos.length ? hechos.map(function (p, i) { return filaCruce(p, i, dos ? '' : 'q|' + i); }).join('')
+          : '<p class="hint">Todavía no has armado ningún cruce.</p>') +
+        '</div>' +
+        (dos ? '<h4 class="drawhd">Segunda ronda</h4><div class="socruces">' +
+          (hechos2.length ? hechos2.map(function (p, i) { return filaCruce(p, i, 's|' + i); }).join('')
+            : '<p class="hint">Todavía no has armado ningún cruce.</p>') + '</div>' : '') +
+        '</div></div></div>';
       enlazaManual(caja, function (so, mp) {
-        if (so === 'azar') { azar(); return pinta(); }
+        if (so === 'azar') { if (dos) azar2(); else azar(); return pinta(); }
         if (so === 'vaciar') {
+          if (dos) {
+            hechos2.forEach(function (p) { pool2.push(p[0], p[1]); });
+            hechos2 = []; sel2 = null;
+            return pinta();
+          }
           hechos.forEach(function (p) { pool.push(p[0], p[1]); });
           hechos = []; sel = null;
           pool.sort(function (a, b) { return (b.ovr || 0) - (a.ovr || 0); });
@@ -211,7 +281,7 @@
           var lista = [];
           hechos.forEach(function (p) { lista.push(p[0], p[1]); });
           /* si queda uno suelto (cuadro impar) pasa de oficio con los que esperan */
-          return opts.onListo(lista, esperan.concat(pool));
+          return opts.onListo(lista, esperan.concat(dos ? [] : pool), dos ? hechos2 : null);
         }
         var par = mp.split('|');
         if (par[0] === 'p') {
@@ -228,6 +298,19 @@
           pool.push(quita[0], quita[1]);
           pool.sort(function (a, b) { return (b.ovr || 0) - (a.ovr || 0); });
           sel = null;
+        } else if (par[0] === 'r') {
+          var t2 = pool2[+par[1]];
+          if (!sel2) sel2 = t2;
+          else if (sel2 === t2) sel2 = null;
+          else {
+            hechos2.push([sel2, t2]);
+            pool2.splice(pool2.indexOf(sel2), 1); pool2.splice(pool2.indexOf(t2), 1);
+            sel2 = null;
+          }
+        } else if (par[0] === 's') {
+          var q2 = hechos2.splice(+par[1], 1)[0];
+          pool2.push(q2[0], q2[1]);
+          sel2 = null;
         }
         pinta();
       });
@@ -365,6 +448,9 @@
   function cruces(caja, opts) {
     if (opts.manual) return crucesManual(caja, opts);
     var esperan = (opts.esperan || []).slice();
+    /* los que esperan sólo entran en un segundo sorteo si de verdad hay
+       una ronda siguiente en este mismo cuadro */
+    var sorteaEsperan = !!opts.sorteaEsperan && esperan.length > 0;
     var b1 = opts.bombos[0].slice(), b2 = opts.bombos[1].slice();
     var nom = opts.nombres || ['Bombo 1', 'Bombo 2'];
     var p1 = baraja(b1), p2 = baraja(b2);
@@ -373,8 +459,25 @@
       return !!oa && oa === ob;
     };
     var hechos = [], ultima = '';
+    var etapa = 1, b3 = [], p3 = [], hechos2 = [];
 
     function quedan() { return Math.min(p1.length, p2.length); }
+    function arranca2() {
+      b3 = hechos.map(function (_, i) { return fichaGP(i); }).concat(esperan);
+      p3 = baraja(b3);
+      etapa = 2;
+    }
+    function quedan2() { return Math.floor(p3.length / 2); }
+    function bola2() {
+      if (p3.length < 2) return;
+      var a = p3.shift(), j = 0;
+      while (j < p3.length - 1 && malPar2(a, p3[j], p3)) j++;
+      if (malPar2(a, p3[j], p3)) j = 0;
+      var b = p3.splice(j, 1)[0];
+      var par = ordenaPar2(a, b);
+      hechos2.push(par);
+      ultima = par[0].n + ' — ' + par[1].n;
+    }
     function bola() {
       if (!p1.length || !p2.length) return;
       var a = p1.shift(), j = 0;
@@ -395,34 +498,56 @@
         }).join('') + '</div>';
     }
 
+    function saca() {
+      if (etapa === 1) {
+        bola();
+        if (!quedan() && sorteaEsperan) arranca2();
+      } else bola2();
+    }
+    function todo() {
+      var gu = 0;
+      while (etapa === 1 && quedan() && gu++ < 300) bola();
+      if (etapa === 1 && !quedan() && sorteaEsperan) arranca2();
+      gu = 0;
+      while (etapa === 2 && quedan2() && gu++ < 300) bola2();
+    }
+
     function pinta() {
-      var hecho = !quedan();
+      var dos = etapa === 2;
+      var hecho = dos ? !quedan2() : (!quedan() && !sorteaEsperan);
+      var restan = dos ? quedan2() : quedan();
       caja.innerHTML = '<div class="card so-card wcdraw"><h3>' +
         esc(opts.titulo || 'Sorteo del cuadro') + ' <small>' +
-        esc(opts.sub || ((hechos.length + quedan()) + ' eliminatorias')) + '</small></h3>' +
-        barra(hecho, quedan(), ultima, opts.boton, ['Sacar bola', 'cruces']) +
+        esc(dos ? 'Segunda ronda · también se sortean los que esperaban'
+          : (opts.sub || ((hechos.length + quedan()) + ' eliminatorias'))) + '</small></h3>' +
+        barra(hecho, restan, ultima, opts.boton, ['Sacar bola', 'cruces']) +
         '<div class="drawsplit"><div class="drawcol pots-col"><h4 class="drawhd">Bombos</h4><div class="pots">' +
-        urna(nom[0], p1, b1) + urna(nom[1], p2, b2) +
-        (esperan.length ? '<div class="potbox"><h4>Ya esperan<small>' + esperan.length + '</small></h4>' +
-          esperan.map(function (t) { return linea(t, 'done'); }).join('') + '</div>' : '') +
+        (dos
+          ? '<div class="potbox now"><h4>Segunda ronda<small>' + p3.length + ' por salir</small></h4>' +
+            b3.map(function (t) { return lineaX(t, p3.indexOf(t) < 0 ? 'done' : ''); }).join('') + '</div>'
+          : urna(nom[0], p1, b1) + urna(nom[1], p2, b2) +
+            (esperan.length ? '<div class="potbox"><h4>' +
+              (sorteaEsperan ? 'Esperan a la segunda ronda' : 'Ya esperan') +
+              '<small>' + esperan.length + '</small></h4>' +
+              esperan.map(function (t) { return linea(t, 'done'); }).join('') + '</div>' : '')) +
         '</div></div>' +
         '<div class="drawcol groups-col"><h4 class="drawhd">Eliminatorias</h4><div class="socruces">' +
-        (hechos.length ? hechos.map(function (p, i) {
-          return '<div class="socruce"><span class="so-num">' + (i + 1) + '</span>' +
-            '<span class="so-eq">' + crest(p[0], 22) + '<b>' + esc(p[0].n) + '</b></span>' +
-            '<em>vs</em>' +
-            '<span class="so-eq der"><b>' + esc(p[1].n) + '</b>' + crest(p[1], 22) + '</span></div>';
-        }).join('') : '<p class="hint">Todavía no ha salido ninguna bola.</p>') +
-        '</div></div></div></div>';
+        (hechos.length ? hechos.map(function (p, i) { return filaCruce(p, i, ''); }).join('')
+          : '<p class="hint">Todavía no ha salido ninguna bola.</p>') +
+        '</div>' +
+        (dos ? '<h4 class="drawhd">Segunda ronda</h4><div class="socruces">' +
+          (hechos2.length ? hechos2.map(function (p, i) { return filaCruce(p, i, ''); }).join('')
+            : '<p class="hint">Todavía no ha salido ninguna bola.</p>') + '</div>' : '') +
+        '</div></div></div>';
 
       manda(caja,
-        function () { bola(); pinta(); },
-        function () { var gu = 0; while (quedan() && gu++ < 300) bola(); pinta(); },
+        function () { saca(); pinta(); },
+        function () { todo(); pinta(); },
         function () {
           caja.innerHTML = '';
           var campo = [];
           hechos.forEach(function (p) { campo.push(p[0], p[1]); });
-          opts.onListo(campo, esperan);
+          opts.onListo(campo, esperan, hechos2.length ? hechos2 : null);
         });
     }
     pinta();

@@ -21,6 +21,39 @@
     { id: 'AMERICA', label: 'América', confs: ['CONMEBOL', 'CONCACAF'] },
     { id: 'RESTO', label: 'Resto del mundo', confs: ['AFC', 'CAF', 'OFC'] }
   ];
+  /* Las selecciones, por confederación de la FIFA: doscientas once en una
+     sola lista no hay quien las lea. */
+  var CONF_NAT = [
+    { id: 'UEFA', label: 'UEFA', zona: 'Europa' },
+    { id: 'CONMEBOL', label: 'CONMEBOL', zona: 'Sudamérica' },
+    { id: 'CONCACAF', label: 'Concacaf', zona: 'Norteamérica y Caribe' },
+    { id: 'CAF', label: 'CAF', zona: 'África' },
+    { id: 'AFC', label: 'AFC', zona: 'Asia' },
+    { id: 'OFC', label: 'OFC', zona: 'Oceanía' }
+  ];
+  function confNat(id) {
+    for (var i = 0; i < CONF_NAT.length; i++) if (CONF_NAT[i].id === id) return CONF_NAT[i];
+    return null;
+  }
+  function nationsOf(conf) {
+    var nat = (global.LEAGUES || {})[NAT];
+    var all = nat ? nat.teams.slice() : [];
+    if (!conf) return all;
+    return all.filter(function (t) { return (t.conf || '') === conf; });
+  }
+  /* una confederación se pinta y se elige igual que una liga */
+  function catNat(c) {
+    var eq = nationsOf(c.id);
+    return {
+      id: NAT + '|' + c.id, lg: { teams: eq, name: c.label }, name: c.label,
+      country: 'Selecciones · ' + c.zona, cid: null, conf: null, tier: 1, logo: null,
+      esConf: c.id
+    };
+  }
+  function catsNat() {
+    return CONF_NAT.map(catNat).filter(function (c) { return c.lg.teams.length; });
+  }
+
   /* de qué pestaña es una confederación */
   function zonaDe(conf) {
     for (var i = 0; i < CONFS.length; i++) {
@@ -131,6 +164,7 @@
       cat: catalog(),
       conf: opts.conf || (opts.nations === 'only' ? NAT : 'UEFA'),
       league: null,
+      natConf: null,
       q: ''
     };
     if (S.filterLeague) S.cat = S.cat.filter(S.filterLeague);
@@ -149,7 +183,7 @@
       return { id: c.id, label: c.label };
     });
     if (S.cat.some(function (x) { return !x.conf; })) tabs.push({ id: 'OTRAS', label: 'Otras' });
-    if (S.nations && (global.LEAGUES || {})[NAT] && S.mode === 'team') tabs.push({ id: NAT, label: 'Selecciones' });
+    if (S.nations && (global.LEAGUES || {})[NAT]) tabs.push({ id: NAT, label: 'Selecciones' });
     if (S.onlyNations) tabs = [{ id: NAT, label: 'Selecciones' }];
     el.tabs.innerHTML = tabs.map(function (t) {
       return '<button class="pk-tab' + (t.id === S.conf ? ' on' : '') + '" data-c="' + t.id + '">' +
@@ -158,7 +192,7 @@
     el.tabs.onclick = function (e) {
       var b = e.target.closest ? e.target.closest('[data-c]') : null;
       if (!b) return;
-      S.conf = b.getAttribute('data-c'); S.league = null; S.q = ''; el.q.value = '';
+      S.conf = b.getAttribute('data-c'); S.league = null; S.natConf = null; S.q = ''; el.q.value = '';
       paintTabs(); paint();
     };
   }
@@ -167,6 +201,11 @@
     if (S.league) {
       var c = S.cat.filter(function (x) { return x.id === S.league; })[0];
       return c ? c.country + ' · ' + c.name : '';
+    }
+    if (S.conf === NAT) {
+      var cn = confNat(S.natConf);
+      if (cn) return 'Selecciones · ' + cn.label + ' · ' + cn.zona;
+      return S.mode === 'league' ? 'Elige una confederación' : 'Elige primero la confederación';
     }
     return S.mode === 'league' ? 'Elige una competición' : 'Elige primero la liga';
   }
@@ -208,8 +247,8 @@
 
   function paint() {
     el.crumb.textContent = crumbText();
-    el.back.style.visibility = S.league ? 'visible' : 'hidden';
-    el.back.onclick = function () { S.league = null; paint(); };
+    el.back.style.visibility = (S.league || S.natConf) ? 'visible' : 'hidden';
+    el.back.onclick = function () { S.league = null; S.natConf = null; paint(); };
 
     var q = norm(S.q.trim());
     shown = [];
@@ -218,9 +257,7 @@
     if (q.length >= 2) {
       /* si sólo se buscan selecciones, los clubes no entran ni en el buscador */
       var pools = S.onlyNations ? [] : S.cat.slice();
-      if (S.nations && (global.LEAGUES || {})[NAT] && S.mode === 'team') {
-        pools.push({ id: NAT, lg: global.LEAGUES[NAT], name: 'Selecciones', country: '', cid: null, conf: null, tier: 1, logo: null });
-      }
+      if (S.nations && (global.LEAGUES || {})[NAT]) pools = pools.concat(catsNat());
       var lgHits = pools.filter(function (c) { return norm(c.name + ' ' + c.country).indexOf(q) >= 0; }).slice(0, 12);
       var html = '';
       if (lgHits.length) {
@@ -255,15 +292,23 @@
       return;
     }
 
-    /* --- selecciones --- */
+    /* --- selecciones: primero la confederación, luego sus selecciones --- */
     if (S.conf === NAT) {
-      var nat = (global.LEAGUES || {})[NAT];
-      shown = nat ? nat.teams.slice() : [];
+      if (!S.natConf || S.mode === 'league') {
+        var cs = catsNat();
+        el.body.innerHTML = '<div class="pk-lgs">' + cs.map(leagueCard).join('') + '</div>';
+        watchLogos(el.body);
+        bindBody();
+        return;
+      }
+      shown = nationsOf(S.natConf);
       if (S.filterTeam) shown = shown.filter(S.filterTeam);
       shown.sort(function (a, b) { return (b.ovr || 0) - (a.ovr || 0); });
-      el.body.innerHTML = '<div class="pk-tms">' + shown.map(teamCard).join('') + '</div>';
+      el.body.innerHTML = shown.length
+        ? '<div class="pk-tms">' + shown.map(teamCard).join('') + '</div>'
+        : '<p class="hint">No hay selecciones en esta confederación.</p>';
       watchLogos(el.body);
-    bindBody();
+      bindBody();
       return;
     }
 
@@ -283,11 +328,22 @@
       if (!n || n === el.body) return;
       var lid = n.getAttribute('data-l');
       if (lid) {
+        if (lid.indexOf(NAT + '|') === 0) {
+          if (S.mode === 'league') { close(); S.onPick(lid); return; }
+          S.conf = NAT; S.natConf = lid.slice(NAT.length + 1);
+          S.league = null; S.q = ''; el.q.value = '';
+          paintTabs(); paint();
+          return;
+        }
+        if (lid === NAT) {
+          S.conf = NAT; S.natConf = null; S.league = null; S.q = ''; el.q.value = '';
+          paintTabs(); paint();
+          return;
+        }
         if (S.mode === 'league') { close(); S.onPick(lid); return; }
         S.league = lid; S.q = ''; el.q.value = '';
         var c = S.cat.filter(function (x) { return x.id === lid; })[0];
         if (c && c.conf) { S.conf = zonaDe(c.conf) || S.conf; paintTabs(); }
-        else if (lid === NAT) { S.conf = NAT; S.league = null; paintTabs(); }
         paint();
         return;
       }
@@ -307,6 +363,22 @@
     close: close,
     /* piezas sueltas: el modo carrera pinta la misma rejilla sin modal */
     confs: CONFS, zonaDe: zonaDe, enZona: enZona,
+    confsNat: CONF_NAT,
+    /* resuelve lo que devuelve Picker.league: una liga o una confederación */
+    teamsOf: function (id) {
+      if (!id) return [];
+      if (String(id).indexOf(NAT + '|') === 0) return nationsOf(String(id).slice(NAT.length + 1));
+      var lg = (global.LEAGUES || {})[id];
+      return lg ? lg.teams.slice() : [];
+    },
+    nameOf: function (id) {
+      if (String(id).indexOf(NAT + '|') === 0) {
+        var c = confNat(String(id).slice(NAT.length + 1));
+        return c ? 'Selecciones · ' + c.label : 'Selecciones';
+      }
+      var lg = (global.LEAGUES || {})[id];
+      return lg ? lg.name : '';
+    },
     catalog: catalog,
     norm: norm,
     byRank: byRank,

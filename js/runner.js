@@ -272,7 +272,23 @@
           R.pendienteTercero = ties.map(function (t) { return t.w === t.a ? t.b : t.a; });
         }
         var next;
-        if (col.byes.length) {
+        if (col.byes.length && opts.planSegunda && opts.planSegunda.length) {
+          /* El sorteo ya dijo quién se cruza con quién: las bolas «GP 3»
+             eran el ganador del tercer partido de esta ronda, y aquí se
+             sustituyen por el equipo que de verdad ha pasado. */
+          next = [];
+          opts.planSegunda.forEach(function (par) {
+            par.forEach(function (x) {
+              var t = (x && x.gp != null) ? (ties[x.gp] ? ties[x.gp].w : null) : x;
+              if (t) next.push(t);
+            });
+          });
+          opts.planSegunda = null;
+          /* por si el sorteo dejó a alguien fuera, que no se pierda nadie */
+          col.byes.concat(ties.map(function (t) { return t.w; })).forEach(function (t) {
+            if (t && next.indexOf(t) < 0) next.push(t);
+          });
+        } else if (col.byes.length) {
           /* Se intercalan: ganador de la ronda de acceso primero y el que
              esperaba después, para que se crucen entre sí y el que esperaba
              cierre la eliminatoria en casa. */
@@ -385,13 +401,14 @@
           R.esperaKO = { campo: flat, byes: byesFijos, bombos: bombosKO };
           R.pending = []; R.idx = 0;
           R.label = 'Sorteo de las eliminatorias';
-          R.seguirKO = function (campo, byes, ordenFijo) {
+          R.seguirKO = function (campo, byes, ordenFijo, plan) {
             R.koSorteado = true;
             R.esperaKO = null;
             R.phase = 'ko';
             koPhase(R, campo || flat, { legs: cfg.legs, neutral: cfg.neutral,
               nombrePrimera: cfg.nombrePrimera, byesFijos: byes || byesFijos,
-              tercerPuesto: cfg.tercerPuesto, ordenFijo: !!ordenFijo });
+              tercerPuesto: cfg.tercerPuesto, ordenFijo: !!ordenFijo,
+              planSegunda: plan || null });
           };
           cfg.antesDelKO(R);
           return;

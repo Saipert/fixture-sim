@@ -918,6 +918,16 @@ body.menu main{max-width:1680px}
 .socruce .so-eq b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .socruce em{font-style:normal;color:var(--dim);font-size:10px;letter-spacing:.08em;flex:0 0 auto}
 
+/* la bola de la segunda ronda: el ganador de un partido que aún no se ha
+   jugado, «GP 3» */
+.gpbola{display:inline-flex;align-items:center;justify-content:center;min-width:32px;
+  height:18px;padding:0 6px;border-radius:6px;font-size:9.5px;font-weight:800;
+  letter-spacing:.06em;color:var(--acc);background:rgba(46,230,168,.13);
+  box-shadow:inset 0 0 0 1px rgba(46,230,168,.34)}
+.drawline .gpbola,.socruce .gpbola{flex:0 0 auto}
+.drawline.gpline span{color:var(--dim)}
+.socruce .so-eq b{min-width:0}
+
 /* interruptor: un botón que se queda puesto (autoguardado) */
 .swbtn{display:inline-flex;align-items:center;gap:7px}
 .swbtn i{width:26px;height:15px;border-radius:9px;background:rgba(255,255,255,.14);

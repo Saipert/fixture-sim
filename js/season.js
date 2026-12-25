@@ -523,12 +523,13 @@
       enseña(c.id);
       Sorteo.cruces(cajita, {
         bombos: [b1, b2], nombres: nombres, esperan: byes, choca: choca,
+        sorteaEsperan: true,
         titulo: 'Sorteo de las eliminatorias',
         sub: c.name + ' · ' + juegan.length + ' equipos',
         boton: 'Listo',
-        onListo: function (campo, esperan) {
+        onListo: function (campo, esperan, plan) {
           cajita.remove();
-          R.seguirKO(campo, esperan, true);
+          R.seguirKO(campo, esperan, true, plan);
           c.colaKO = null; c.sorteoAbierto = false;
           if (c.mando) c.mando.repaint();
           repinta();
