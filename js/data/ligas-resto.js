@@ -777,16 +777,7 @@ window.LEAGUES.marruecos = {
        ['Yousri Bouzok', 'ST', 56, 30], ['Mohamed Boulacsoute', 'CB', 57, 28], ['Bouchaib Arrassi', 'DM', 55, 26],
        ['Abderahmane Soussi', 'ST', 59, 23]
      ] },
-    { n: 'Renaissance Zemamra', s: 'RCAZ', c1: '#0057B8', c2: '#FFE500', str: 53, p: [
-       ['Munir Mohamedi', 'GK', 51, 37], ['Amine El Maswab', 'RB', 51, 26], ['Mohamed Aymen Sadil', 'CB', 54, 32],
-       ['Oussama Haddadi', 'CB', 54, 34], ['Abdelhak Assal', 'LB', 53, 28], ['Soumaila Sidibe', 'DM', 54, 29],
-       ['Mamadou Lamine Camara', 'CM', 53, 23], ['Ayoub Khairi', 'AM', 55, 26], ['Oussama Lamlioui', 'RW', 53, 30],
-       ['Youssef Mehri', 'ST', 54, 27], ['Imad Riahi', 'LW', 53, 26], ['Mehdi Maftah', 'GK', 52, 33],
-       ['Hamza El Moussaoui', 'CB', 50, 33], ['Haytam Manaout', 'LB', 49, 25], ['Mohamed El Morabit', 'CM', 51, 28],
-       ['Amine Azri', 'RW', 52, 31], ['Mounir Chouiar', 'ST', 49, 27], ['Ismaël Kandouss', 'CB', 47, 29],
-       ['Kamal Bilal', 'GK', 48, 28], ['Et-Tayeb Boukhriss', 'CB', 45, 27], ['Rayane Aabid', 'CM', 46, 34],
-       ['Yassine Labhiri', 'CM', 48, 32]
-     ] },
+    { n: 'Renaissance Zemamra', s: 'RCAZ', c1: '#0057B8', c2: '#FFE500', str: 53, p: [] },
     { n: 'RS Berkane', s: 'RSB', c1: '#F58220', c2: '#FFFFFF', str: 59, p: [
        ['Munir Mohamedi', 'GK', 60, 37], ['Amine El Maswab', 'RB', 61, 26], ['Mohamed Aymen Sadil', 'CB', 60, 32],
        ['Oussama Haddadi', 'CB', 57, 34], ['Abdelhak Assal', 'LB', 59, 28], ['Soumaila Sidibe', 'DM', 59, 29],

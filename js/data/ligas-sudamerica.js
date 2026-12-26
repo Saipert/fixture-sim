@@ -15,14 +15,17 @@ window.LEAGUES.uruguay = {
        ['Gustavo Viera', 'RW', 56, 24], ['Alexander González', 'AM', 55, 22], ['Agustín Albarracín', 'LW', 56, 19]
      ] },
     { n: 'Cerro', s: 'CER', c1: '#0057B8', c2: '#FFFFFF', str: 58, p: [
-       ['Juan Moreno', 'GK', 59, 27], ['Gabriel Chocobar', 'RB', 57, 27], ['Alexis Piegas', 'CB', 59, 24],
-       ['Fernando Souza', 'CB', 55, 28], ['Mateo Monserrat', 'LB', 58, 21], ['Mario García', 'DM', 58, 27],
-       ['Axel Pandiani', 'CM', 58, 26], ['Sebastián Assís', 'AM', 60, 33], ['Gustavo Viera', 'RW', 56, 26],
-       ['Tiziano Correa', 'ST', 57, 22], ['Maximiliano Añasco', 'LW', 55, 25], ['Pedro González', 'GK', 54, 27],
-       ['Lucas Correa', 'CB', 53, 30], ['Julián Pou', 'LB', 52, 23], ['Nicolás Bertocchi', 'CM', 58, 37],
-       ['Alexander Hernández', 'RW', 52, 22], ['Diego Daguerre', 'ST', 50, 21], ['Santiago Franca', 'CB', 54, 24],
-       ['Facundo Alvez', 'CB', 52, 19], ['Nicolás Ramos', 'CB', 51, 21], ['Cristian González', 'DM', 50, 27],
-       ['Santiago Cappi', 'CB', 52, 23]
+       ['Yonatan Irrazabal','GK',58,38], ['Damián Suárez','RB',59,38], ['Gianni Rodríguez','CB',57,32],
+       ['Nahuel Arena','CB',56,28], ['Juan Cruz Guasone','LB',55,25], ['Alejo Macelli','DM',60,28],
+       ['Emiliano Sosa','CM',57,28], ['Brahian Alemán','AM',58,37], ['Leonardo Pais','RW',56,32],
+       ['Cristian Barros','ST',57,26], ['Nahuel Soria','LW',56,24], ['Darío Denis','GK',54,35],
+       ['Diego Capdevila','GK',50,23], ['Mauro Villar','CB',53,25], ['Martín Farías','CB',52,22],
+       ['Ariel Lima','CB',51,21], ['Francisco Bregante','CB',51,22], ['Mateo Argüello','LB',52,24],
+       ['Nahuel Sena','RB',51,22], ['Facundo Iraola','LB',48,19], ['Agustín Miranda','CM',55,34],
+       ['Jairo Amaro','CM',53,23], ['Rodrigo Mederos','CM',51,21], ['Brian Quinteros','DM',51,21],
+       ['Pablo Nongoy','AM',52,23], ['Alan Zamurio','CM',47,18], ['Axel Méndez','ST',51,21],
+       ['Alejandro Severo','LW',51,21], ['Augusto Cambón','RW',51,21], ['Tiago Rijo','ST',50,21],
+       ['Bruno Morales','LW',51,22], ['Emiliano Rodríguez','ST',52,23]
      ] },
     { n: 'Cerro Largo', s: 'CLG', c1: '#00A94F', c2: '#FFFFFF', str: 60, p: [
        ['Gino Santilli', 'GK', 61, 23], ['Facundo Parada', 'CB', 59, 25], ['Leonel Correa', 'CB', 61, 29],

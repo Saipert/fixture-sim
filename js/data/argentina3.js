@@ -19,14 +19,13 @@ window.LEAGUES.argentina3 = {
        ['Román Etcheverri', 'CB', 53, 23]
      ] },
     { n: 'Argentino de Merlo', s: 'AME', c1: '#00A94F', c2: '#FFFFFF', str: 53, p: [
-       ['Pedro Fernández', 'GK', 54, 39], ['Manuel Costa', 'RB', 52, 25], ['Darío Ferreyra', 'CB', 53, 29],
-       ['Iván Gauna', 'CB', 54, 28], ['Alan Jiménez', 'LB', 54, 23], ['Facundo Aguerre', 'DM', 55, 31],
-       ['Lautaro Arellano', 'CM', 53, 29], ['Sebastián Benega', 'AM', 53, 27], ['Rodrigo Cao', 'RW', 52, 25],
-       ['Federico González', 'ST', 52, 25], ['Elías Lieve', 'LW', 53, 26], ['Guido Ferrara', 'GK', 48, 26],
-       ['Lautaro Ibarra', 'CB', 48, 23], ['Arturo Ordano', 'LB', 52, 32], ['Agustín Bitancurt', 'CM', 47, 19],
-       ['Hernán Apolo Rapp', 'RW', 50, 24], ['Santiago Sosa', 'ST', 71, 28], ['Santiago Pérez', 'CB', 51, 24],
-       ['Franco Lopresti', 'GK', 45, 25], ['Agustín Polito', 'DM', 45, 25], ['Juan Ignacio Rugeri', 'CB', 45, 22],
-       ['Ciro Sineiro', 'CB', 47, 23]
+       ['Germán Oviedo','GK',50,36], ['Diego Ursino','RB',48,31], ['Cristian Marcial','CB',50,30],
+       ['Víctor López','CB',49,32], ['Federico López','LB',48,28], ['Gastón Scisci','DM',50,31],
+       ['Cristian Medina','CM',51,31], ['Tomás Candelaresi','AM',47,20], ['Lautaro Romero','RW',46,21],
+       ['Diego Aguirre','ST',52,33], ['Diego Guallama','LW',47,22], ['Alejo Tello','GK',46,27],
+       ['Bruno Maceri','CB',45,21], ['Nicolás Billena','CB',44,20], ['Ulises Rosales','LB',43,19],
+       ['Máximo Gómez','CM',45,21], ['Benjamín Cortese','CM',43,19], ['Lionel Paz Sierra','AM',43,20],
+       ['Jorge Rodríguez','CM',43,20]
      ] },
     { n: 'Argentino de Quilmes', s: 'AQU', c1: '#E30613', c2: '#FFFFFF', str: 56, p: [
        ['Alejo Tello', 'GK', 54, 27], ['Facundo Lando', 'RB', 56, 27], ['Gerónimo Velozo', 'CB', 56, 23],
