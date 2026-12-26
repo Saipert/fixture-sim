@@ -1481,10 +1481,11 @@
         return {
           bombos: [seg, pri],
           nombres: ['Segundos de grupo', 'Primeros de grupo · cierran en casa'],
+          /* dos del mismo grupo no se repiten; dos del mismo país sí se
+             pueden cruzar, que es lo que pasa de verdad */
           choca: function (a, b) {
             var ga = grupoDe(R, a);
-            if (ga && ga === grupoDe(R, b)) return true;
-            return !!paisClub(a) && paisClub(a) === paisClub(b);
+            return !!ga && ga === grupoDe(R, b);
           }
         };
       }
@@ -1494,7 +1495,6 @@
     return { bombos: [orden.slice(0, mitad), orden.slice(mitad)],
       nombres: ['Cabezas de serie', 'Resto'] };
   }
-  function mismoPais(a, b) { return !!paisClub(a) && paisClub(a) === paisClub(b); }
 
   /* El cuadro de una eliminación directa, bola a bola. */
   function sorteoCuadro(box, equipos, cfg, alAcabar) {
@@ -1526,7 +1526,7 @@
       nombres = ['Cabezas de serie', 'Resto'];
     }
     Sorteo.cruces(box, {
-      bombos: [b1, b2], nombres: nombres, esperan: r.esperan, choca: mismoPais,
+      bombos: [b1, b2], nombres: nombres, esperan: r.esperan,
       manual: !!cfg.manualKO,
       /* los que esperan no se colocan a dedo: se sortea también la ronda
          siguiente, con los ganadores todavía por conocer */
@@ -1563,7 +1563,7 @@
     if (!e) return;
     var esperan = (e.byes || []).slice();
     var juegan = e.campo.filter(function (t) { return esperan.indexOf(t) < 0; });
-    var b1, b2, nombres, choca = mismoPais;
+    var b1, b2, nombres, choca = null;
     if (e.bombos) {
       /* dos bombos de verdad: cada cruce es uno de cada uno */
       b1 = e.bombos[0].slice(); b2 = e.bombos[1].slice();
@@ -1600,6 +1600,7 @@
       campo: equipos, nGrupos: st.groups, azar: !!cfg.sorteoAzar, manual: !!cfg.manualGrupos,
       zonaDe: cfg.porConf ? confDe : null,
       bombos: cfg.bombos || null, reparto: cfg.reparto || null,
+      ultimoBombo: cfg.ultimoBombo || null, paisLibre: cfg.paisLibre || null,
       titulo: 'Sorteo de la fase de grupos',
       sub: cfg.name + ' · ' + equipos.length + ' equipos en ' + st.groups +
         ' grupos de ' + st.groupSize,
@@ -1638,9 +1639,14 @@
   }
   /* a quién avisar cuando la competición termine y se sepa el campeón */
   var conAlAcabar = null;
-  function conJuegaGrupos(box, campo) {
+  function conJuegaGrupos(box, campo, dePrevia) {
     campo = sinRepetidos(campo);
     campo = completaCupo(campo);
+    /* Los que salen de la fase previa entran en el último bombo. En la
+       Libertadores y la Sudamericana, además, pueden caer en el grupo de
+       un equipo de su propio país. */
+    dePrevia = dePrevia || [];
+    var sudamerica = (cfgReal(conComp) || conComp).conf === 'CONMEBOL';
     var avisa = conAlAcabar; conAlAcabar = null;
     var doce = conComp.porConf && conComp.size === 12 ? mundial12() : null;
     if (doce) {
@@ -1654,6 +1660,7 @@
     }
     montaConSorteo(box, campo, {
       name: conComp.name, groupSize: conComp.groupSize,
+      ultimoBombo: dePrevia, paisLibre: sudamerica ? dePrevia : null,
       extraKO: conEquipos('ko'), nombrePrimera: 'Play-off de octavos',
       porConf: !!conComp.porConf, tercerPuesto: !!conComp.porConf,
       neutral: true, legs: conComp.porConf ? 1 : 2,
@@ -1705,7 +1712,7 @@
     if (!pre.length && !po.length) { conJuegaGrupos(box, conCupos ? grupos : conEquipos()); return; }
 
     function trasPlayoff(ganan) {
-      conJuegaGrupos(box, grupos.concat(ganan));
+      conJuegaGrupos(box, grupos.concat(ganan), ganan);
     }
     /* sólo hay play-off si la competición lo tiene: en la Libertadores se
        clasifica en una única ronda y de ahí a los grupos */
@@ -1821,7 +1828,6 @@
       nombre: k.name,
       comps: comps,
       cascada: CASCADA,
-      choca: mismoPais,
       /* al cerrar el campo de grupos: sin repetidos y cuadrando el formato */
       cuadra: function (c, campo) {
         var antes = packComp;

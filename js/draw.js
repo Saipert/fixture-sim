@@ -26,24 +26,39 @@
     return t.countryId || t.leagueId || t.n;
   }
 
-  /* bombos: mejor valorados en el bombo 1, y así sucesivamente */
-  function makePots(teams, nGroups) {
+  /* bombos: mejor valorados en el bombo 1, y así sucesivamente. Los que
+     llegan de la fase previa van al último, valgan lo que valgan. */
+  function makePots(teams, nGroups, alUltimo) {
     var sorted = teams.slice().sort(function (a, b) { return (b.ovr || 0) - (a.ovr || 0); });
-    var pots = [];
-    for (var i = 0; i < sorted.length; i += nGroups) pots.push(sorted.slice(i, i + nGroups));
+    var pots = [], i;
+    var nPots = Math.ceil(sorted.length / nGroups);
+    alUltimo = (alUltimo || []).filter(function (t) { return sorted.indexOf(t) >= 0; });
+    if (alUltimo.length && nPots > 1) {
+      var previa = sorted.filter(function (t) { return alUltimo.indexOf(t) >= 0; });
+      /* si llegan más de los que caben, los mejores suben de bombo */
+      var ult = previa.slice(Math.max(0, previa.length - nGroups));
+      var resto = sorted.filter(function (t) { return ult.indexOf(t) < 0; });
+      while (ult.length < nGroups && resto.length) ult.unshift(resto.pop());
+      for (i = 0; i < nPots - 1; i++) pots.push(resto.slice(i * nGroups, (i + 1) * nGroups));
+      pots.push(ult);
+      return pots;
+    }
+    for (i = 0; i < sorted.length; i += nGroups) pots.push(sorted.slice(i, i + nGroups));
     return pots;
   }
 
-  /* ¿se puede repartir la lista restante en los grupos libres sin repetir país? */
-  function feasible(remaining, slots) {
+  /* ¿se puede repartir la lista restante en los grupos libres sin repetir
+     país? Los que vienen de la previa caben en cualquiera. */
+  function feasible(remaining, slots, esLibre) {
     // slots: [{gi, countries:Set}]  — emparejamiento por backtracking
     if (!remaining.length) return true;
     // ordena por el que menos opciones tiene (heurística MRV)
     var best = -1, bestOpts = null;
     for (var i = 0; i < remaining.length; i++) {
       var opts = [];
+      var suelto = !!(esLibre && esLibre(remaining[i]));
       for (var s = 0; s < slots.length; s++) {
-        if (!slots[s].countries[countryOf(remaining[i])]) opts.push(s);
+        if (suelto || !slots[s].countries[countryOf(remaining[i])]) opts.push(s);
       }
       if (!opts.length) return false;
       if (bestOpts === null || opts.length < bestOpts.length) { best = i; bestOpts = opts; }
@@ -53,7 +68,7 @@
     for (var k = 0; k < bestOpts.length; k++) {
       var s2 = bestOpts[k], c = countryOf(team);
       var taken = slots.slice(0, s2).concat(slots.slice(s2 + 1));
-      if (feasible(rest, taken)) return true;
+      if (feasible(rest, taken, esLibre)) return true;
     }
     return false;
   }
@@ -61,13 +76,16 @@
   /* crea el estado de un sorteo (sirve para automático y manual) */
   function create(teams, nGroups, opts) {
     opts = opts || {};
-    var pots = makePots(teams, nGroups);
+    var pots = makePots(teams, nGroups, opts.ultimoBombo);
     var groups = [];
     for (var g = 0; g < nGroups; g++) {
       groups.push({ name: 'Grupo ' + LETTERS[g], teams: [], countries: {} });
     }
     return {
       nGroups: nGroups,
+      /* los que pueden coincidir con un equipo de su país: los que llegan
+         de la previa en la Libertadores y la Sudamericana */
+      libres: (opts.paisLibre || []).slice(),
       pots: pots.map(function (p) { return p.slice(); }),
       potsAll: pots.map(function (p) { return p.slice(); }),   // copia fija para la vista previa
       potIndex: 0,
@@ -88,6 +106,9 @@
     /* la bola sale al azar del bombo, no por orden de lista */
     var team = pot.splice(Math.floor(Math.random() * pot.length), 1)[0];
     var country = countryOf(team);
+    var libres = st.libres || [];
+    var esLibre = function (t) { return libres.indexOf(t) >= 0; };
+    var libre = esLibre(team);
     var potSize = st.potIndex + 1;              // cada grupo lleva 1 equipo por bombo
 
     // grupos que aún no tienen equipo de este bombo
@@ -98,14 +119,14 @@
     var chosen = -1;
     for (var i = 0; i < free.length; i++) {
       var gi = free[i];
-      if (st.groups[gi].countries[country]) { skipped.push(gi); continue; }
+      if (!libre && st.groups[gi].countries[country]) { skipped.push(gi); continue; }
       // ¿queda repartible el resto del bombo?
       var slots = [];
       for (var j = 0; j < free.length; j++) {
         if (free[j] === gi) continue;
         slots.push({ gi: free[j], countries: st.groups[free[j]].countries });
       }
-      if (feasible(pot, slots)) { chosen = gi; break; }
+      if (feasible(pot, slots, esLibre)) { chosen = gi; break; }
       skipped.push(gi);
     }
     if (chosen < 0) {                            // imposible respetar la regla
@@ -114,7 +135,7 @@
     }
 
     st.groups[chosen].teams.push(team);
-    st.groups[chosen].countries[country] = true;
+    if (!libre) st.groups[chosen].countries[country] = true;
     var entry = { team: team, group: chosen, groupName: st.groups[chosen].name, skipped: skipped, pot: st.potIndex + 1 };
     st.log.push(entry);
     if (!pot.length) st.potIndex++;

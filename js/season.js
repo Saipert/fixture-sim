@@ -360,6 +360,9 @@
       var otro = porId(d.a);
       if (!otro) return;
       otro[d.fase] = (otro[d.fase] || []).concat(perdedores);
+      /* el que baja de la previa de arriba también llega de una
+         eliminatoria: al último bombo con los demás */
+      if (d.fase === 'grupos') otro.dePrevia = (otro.dePrevia || []).concat(perdedores);
     }
     function recogePrevia() {
       comps.forEach(function (c) {
@@ -367,6 +370,8 @@
         /* quien no tiene play-off pasa de la previa directo a los grupos */
         var donde = c.playoff ? 'po' : 'grupos';
         c[donde] = (c[donde] || []).concat(c.R.ganadores || []);
+        /* los que entran a los grupos ganándose el sitio van al último bombo */
+        if (donde === 'grupos') c.dePrevia = (c.dePrevia || []).concat(c.R.ganadores || []);
         reparteCaidos(c, c.R.perdedores || [], 'previa');
         c.R = null; c.mando = null; c.caja.innerHTML = '';
       });
@@ -395,6 +400,7 @@
       comps.forEach(function (c) {
         if (!c.R) return;
         c.grupos = (c.grupos || []).concat(c.R.ganadores || []);
+        c.dePrevia = (c.dePrevia || []).concat(c.R.ganadores || []);
         reparteCaidos(c, c.R.perdedores || [], 'playoff');
         c.R = null; c.mando = null; c.caja.innerHTML = '';
       });
@@ -411,8 +417,14 @@
         var st = Comp.structureFor(campo.length, c.k.groupSize);
         if (!st.ok || st.mode !== 'groups') { montaSoloCuadro(c, campo, sigue); return; }
         enseña(c.id);
+        /* Los que llegan de la previa o del play-off entran en el último
+           bombo; en la Libertadores y la Sudamericana pueden además caer
+           con un equipo de su propio país. */
+        var dePrevia = (c.dePrevia || []).filter(function (t) { return campo.indexOf(t) >= 0; });
         Sorteo.grupos(c.caja, {
           campo: campo, nGrupos: st.groups, azar: false,
+          ultimoBombo: dePrevia,
+          paisLibre: c.conf === 'CONMEBOL' ? dePrevia : null,
           titulo: 'Sorteo de la fase de grupos',
           sub: c.name + ' · ' + campo.length + ' equipos en ' + st.groups + ' grupos de ' + st.groupSize,
           boton: 'Listo',
@@ -487,7 +499,7 @@
       if (!e) { c.colaKO = null; c.sorteoAbierto = false; miraSorteos(); return; }
       var byes = (e.byes || []).slice();
       var juegan = e.campo.filter(function (t) { return byes.indexOf(t) < 0; });
-      var b1, b2, nombres, choca = cfg.choca || null;
+      var b1, b2, nombres, choca = null;
       /* El sorteo no va por nivel: el primero de grupo es cabeza de serie y
          cierra la eliminatoria en casa, así que sale del segundo bombo —el
          primero da el local de la ida—, y los segundos van en el primero.
@@ -506,11 +518,10 @@
       } else if (pri.length && pri.length === seg.length && pri.length * 2 === juegan.length) {
         b1 = seg; b2 = pri;
         nombres = ['Segundos de grupo', 'Primeros de grupo · cierran en casa'];
-        var antes = choca;
+        /* no se repite grupo; del mismo país sí se pueden cruzar */
         choca = function (a, b) {
           var ga = grupoDe(a);
-          if (ga && ga === grupoDe(b)) return true;
-          return antes ? antes(a, b) : false;
+          return !!ga && ga === grupoDe(b);
         };
       } else {
         var orden = juegan.slice().sort(function (a, b) { return (b.ovr || 0) - (a.ovr || 0); });
@@ -553,7 +564,7 @@
       var orden = juegan.slice().sort(function (a, b) { return (b.ovr || 0) - (a.ovr || 0); });
       Sorteo.cruces(c.caja, {
         bombos: [orden.slice(0, Math.ceil(orden.length / 2)), orden.slice(Math.ceil(orden.length / 2))],
-        nombres: ['Cabezas de serie', 'Resto'], esperan: byes, choca: cfg.choca || null,
+        nombres: ['Cabezas de serie', 'Resto'], esperan: byes,
         titulo: 'Sorteo · ' + titulo,
         sub: equipos.length + ' equipos · ' + (juegan.length / 2) + ' cruces',
         boton: 'Listo',

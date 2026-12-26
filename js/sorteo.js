@@ -5,7 +5,8 @@
    competiciones sueltas: continentales, copas nacionales, selecciones y
    torneos creados por el usuario.
 
-     Sorteo.grupos(caja, { campo, nGrupos, titulo, sub, onListo })
+     Sorteo.grupos(caja, { campo, nGrupos, ultimoBombo, paisLibre, titulo,
+                           sub, onListo })
      Sorteo.cruces(caja, { bombos, nombres, esperan, sorteaEsperan, titulo,
                            sub, onListo })
        con sorteaEsperan los que esperan entran en un segundo sorteo contra
@@ -145,11 +146,14 @@
     for (var g = 0; g < n; g++) gs.push({ name: 'Grupo ' + String.fromCharCode(65 + g), teams: [] });
 
     function azar() {
+      var libres = opts.paisLibre || [];
       baraja(pool.slice()).forEach(function (t) {
         var o = origen(t, opts.zonaDe);
         var sitio = gs.filter(function (gr) { return gr.teams.length < cupo; });
-        var limpios = sitio.filter(function (gr) {
-          return !gr.teams.some(function (x) { return origen(x, opts.zonaDe) === o; });
+        var limpios = libres.indexOf(t) >= 0 ? [] : sitio.filter(function (gr) {
+          return !gr.teams.some(function (x) {
+            return libres.indexOf(x) < 0 && origen(x, opts.zonaDe) === o;
+          });
         });
         if (limpios.length) sitio = limpios;
         sitio.sort(function (x, y) { return x.teams.length - y.teams.length; });
@@ -326,11 +330,27 @@
     if (opts.manual && !opts.reparto) return gruposManual(caja, opts);
     var campo = opts.campo.slice();
     var n = opts.nGrupos;
+    /* Los que llegan de la fase previa van al último bombo, valgan lo que
+       valgan, y pueden coincidir con un equipo de su mismo país: es lo que
+       hacen la Libertadores y la Sudamericana. */
+    var alUltimo = (opts.ultimoBombo || []).filter(function (t) { return campo.indexOf(t) >= 0; });
+    var libres = opts.paisLibre || [];
+    function sinPais(t) { return libres.indexOf(t) >= 0; }
     /* con siembra los bombos van por nivel; sin ella, todos al mismo saco */
     var orden = opts.azar ? baraja(campo)
       : campo.slice().sort(function (a, b) { return (b.ovr || 0) - (a.ovr || 0); });
-    var bombos = [], porBombo = Math.ceil(orden.length / n);
-    for (var b = 0; b < porBombo; b++) bombos.push(orden.slice(b * n, (b + 1) * n));
+    var bombos = [], nBombos = Math.ceil(orden.length / n), b;
+    if (alUltimo.length && nBombos > 1) {
+      var dePrevia = orden.filter(function (t) { return alUltimo.indexOf(t) >= 0; });
+      /* si llegan más de los que caben, los mejores suben de bombo */
+      var ult = dePrevia.slice(Math.max(0, dePrevia.length - n));
+      var resto = orden.filter(function (t) { return ult.indexOf(t) < 0; });
+      while (ult.length < n && resto.length) ult.unshift(resto.pop());
+      for (b = 0; b < nBombos - 1; b++) bombos.push(resto.slice(b * n, (b + 1) * n));
+      bombos.push(ult);
+    } else {
+      for (b = 0; b < nBombos; b++) bombos.push(orden.slice(b * n, (b + 1) * n));
+    }
     /* bombos y reparto ya dados (el Mundial de Clubes): las bolas salen de
        su bombo y cada una va al grupo que le tocó */
     var plan = null;
@@ -358,6 +378,7 @@
       if (bi >= pendientes.length) return;
       var t = pendientes[bi].shift();
       var o = origen(t, opts.zonaDe);
+      var libre = sinPais(t);
       if (plan && plan[ident(t)] != null) {
         var dest = gs[plan[ident(t)]];
         dest.teams.push(t); dest.de[o] = 1;
@@ -366,12 +387,14 @@
         return;
       }
       var sitio = gs.filter(function (gr) { return gr.teams.length <= bi; });
-      var limpios = sitio.filter(function (gr) { return !gr.de[o]; });
-      if (limpios.length) sitio = limpios;
+      if (!libre) {
+        var limpios = sitio.filter(function (gr) { return !gr.de[o]; });
+        if (limpios.length) sitio = limpios;
+      }
       sitio.sort(function (x, y) { return x.teams.length - y.teams.length; });
       var gr = sitio[0] || gs[0];
       gr.teams.push(t);
-      gr.de[o] = 1;
+      if (!libre) gr.de[o] = 1;
       puestos[ident(t)] = gr.name;
       ultima = t.n + ' → ' + gr.name;
     }
@@ -454,10 +477,10 @@
     var b1 = opts.bombos[0].slice(), b2 = opts.bombos[1].slice();
     var nom = opts.nombres || ['Bombo 1', 'Bombo 2'];
     var p1 = baraja(b1), p2 = baraja(b2);
-    var choca = opts.choca || function (a, b) {
-      var oa = origen(a), ob = origen(b);
-      return !!oa && oa === ob;
-    };
+    /* En una eliminatoria internacional dos del mismo país sí se pueden
+       cruzar: la única regla que queda es la que mande quien monta el
+       sorteo, como no repetir grupo en los octavos. */
+    var choca = opts.choca || function () { return false; };
     var hechos = [], ultima = '';
     var etapa = 1, b3 = [], p3 = [], hechos2 = [];
 

@@ -480,6 +480,8 @@
       pool: q.groups.filter(Boolean), prelimPool: q.prelim.filter(Boolean),
       playoffPool: (q.playoff || []).filter(Boolean),
       prelimTies: [], playoffTies: [], groups: null, drawState: null,
+      /* los que entran a los grupos desde una eliminatoria: van al último bombo */
+      dePrevia: [],
       koRounds: [], koField: null, koSlot: 0, playoff: null,
       champion: null, phase: 'espera', scorers: {}
     };
@@ -498,6 +500,20 @@
     c.playoffPool = c.playoffPool.filter(function (t) { return !marca[t.leagueId + '|' + t.n]; });
   }
 
+  /* los que llegan de una eliminatoria entran en el último bombo; en la
+     Libertadores y la Sudamericana pueden además coincidir con un equipo
+     de su propio país */
+  function llegaDePrevia(c, t) {
+    if (!c || !t) return;
+    c.dePrevia = c.dePrevia || [];
+    if (c.dePrevia.indexOf(t) < 0) c.dePrevia.push(t);
+  }
+  function opcionesBombo(c) {
+    var previa = (c.dePrevia || []).filter(function (t) { return c.pool.indexOf(t) >= 0; });
+    return { ultimoBombo: previa,
+      paisLibre: c.cfg.conf === 'CONMEBOL' ? previa : null };
+  }
+
   /* Reparte los grupos de una competición. Se usa tanto al empezar la
      temporada (las que no tienen previa) como en la semana del sorteo. */
   function sorteaGrupos(c, rep) {
@@ -506,7 +522,7 @@
     c.pool = c.pool.filter(Boolean);
     if (c.pool.length > need) c.pool = c.pool.slice(0, need);
     if (c.pool.length < need) topUp(c, need);
-    c.drawState = Draw.create(c.pool, c.cfg.groups);
+    c.drawState = Draw.create(c.pool, c.cfg.groups, opcionesBombo(c));
     if (state.manualDraw) { state.pendingDraws.push(c.id); return false; }
     var guard = 0;
     while (!c.drawState.done && guard++ < 500) Draw.drawOne(c.drawState);
@@ -872,10 +888,10 @@
           c.prelimTies.forEach(function (t) {
             var perdedor = t.w === t.a ? t.b : t.a;
             if (c.cfg.playoff) c.playoffPool.push(t.w);
-            else c.pool.push(t.w);
+            else { c.pool.push(t.w); llegaDePrevia(c, t.w); }
             if (feed2) {
               if (feed2.cfg.playoff) feed2.playoffPool.push(perdedor);
-              else feed2.pool.push(perdedor);
+              else { feed2.pool.push(perdedor); llegaDePrevia(feed2, perdedor); }
             }
           });
           c.prelimHechas = c.prelimTies.slice();
@@ -902,10 +918,13 @@
           var feed3 = C[c.cfg.feeds];
           c.playoffTies.forEach(function (t) {
             if (!t.w) return;
-            c.pool.push(t.w);
+            c.pool.push(t.w); llegaDePrevia(c, t.w);
             /* el que cae en el play-off de Champions se va a los grupos de
                la Europa League; el que cae en el de la Europa League, fuera */
-            if (feed3) feed3.pool.push(t.w === t.a ? t.b : t.a);
+            if (feed3) {
+              var baja = t.w === t.a ? t.b : t.a;
+              feed3.pool.push(baja); llegaDePrevia(feed3, baja);
+            }
           });
           c.playoffHechas = c.playoffTies.slice();
           c.playoffTies = [];
@@ -921,8 +940,11 @@
         var feed = C[c.cfg.feeds];
         c.prelimTies.forEach(function (t) {
           if (!t.w) return;
-          c.pool.push(t.w);
-          if (feed) feed.pool.push(t.w === t.a ? t.b : t.a);
+          c.pool.push(t.w); llegaDePrevia(c, t.w);
+          if (feed) {
+            var cae = t.w === t.a ? t.b : t.a;
+            feed.pool.push(cae); llegaDePrevia(feed, cae);
+          }
         });
         c.prelimTies = [];
       });
