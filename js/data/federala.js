@@ -141,6 +141,16 @@ window.LEAGUES.federala = {
        ['Ezequiel Navarro Montoya', 'GK', 47, 28], ['Ismael Quílez', 'CB', 46, 37], ['Pablo Peña', 'DM', 45, 27],
        ['Mauro Brito', 'CB', 46, 32]
      ] },
+    { n: 'Güemes', s: 'GUE', c1: '#000000', c2: '#FFE500', str: 56, p: [
+       ['Miguel Acosta', 'GK', 55, 25], ['Mariano Bettini', 'RB', 55, 30], ['Matías Escudero', 'CB', 57, 38],
+       ['Lucas Galván', 'CB', 58, 23], ['Julián Gauna', 'LB', 58, 31], ['Thobías Arévalo', 'DM', 55, 26],
+       ['Miguel Ceccotti', 'CM', 57, 27], ['Lucas Chiozza', 'AM', 56, 24], ['Mauro Albertengo', 'RW', 56, 36],
+       ['Maximiliano Álvarez', 'ST', 56, 30], ['Germán Lesman', 'LW', 55, 36], ['Juan José Bobba', 'GK', 54, 25],
+       ['Fernando González', 'CB', 51, 38], ['Walter Juárez', 'LB', 54, 28], ['Tomás Federico', 'CM', 53, 28],
+       ['Tomás Martínez', 'RW', 66, 24], ['Pablo Palacios Alvarenga', 'ST', 52, 38], ['Jeremías Kruger', 'CB', 52, 25],
+       ['Mauro Leguiza', 'GK', 49, 33], ['Nahuel Pezzini', 'GK', 48, 30], ['Federico López', 'DM', 49, 37],
+       ['Brian Machuca', 'CB', 51, 31]
+     ] },
     { n: 'Juventud Antoniana', s: 'JAN', c1: '#0057B8', c2: '#FFFFFF', str: 60, p: [
        ['Matías Montero', 'GK', 59, 29], ['Julio López', 'RB', 61, 28], ['Axel Carrión', 'CB', 57, 22],
        ['Dardo Torres', 'CB', 60, 25], ['Ilan Arevalos', 'LB', 60, 23], ['Agustín Costilla', 'DM', 59, 21],
@@ -180,16 +190,6 @@ window.LEAGUES.federala = {
        ['Marcelo Olivera', 'RW', 60, 27], ['Joaquín Susvielles', 'ST', 60, 35], ['Agustín Bellone', 'CB', 58, 33],
        ['Gastón Vega', 'CB', 54, 26], ['Agustín Stancato', 'CM', 54, 27], ['Antú Hernández', 'CM', 54, 31],
        ['Manuel Vargas', 'CM', 55, 28]
-     ] },
-    { n: 'San Martín de Formosa', s: 'SMF', c1: '#E30613', c2: '#000000', str: 58, p: [
-       ['Kevin Humeler', 'GK', 57, 29], ['Adrián González', 'RB', 57, 31], ['Dylan Leiva', 'CB', 60, 30],
-       ['Nicolás Brienzo', 'CB', 56, 28], ['Maximiliano Denis', 'LB', 58, 27], ['Fabricio Illanes', 'DM', 58, 30],
-       ['Ricardo Tapia', 'CM', 58, 38], ['Gervasio Núñez', 'AM', 61, 38], ['Mauro Siergiejuk', 'RW', 61, 29],
-       ['Favio Durán', 'ST', 56, 31], ['Brian Peralta', 'LW', 59, 30], ['Facundo Tavoliere', 'GK', 55, 33],
-       ['Lucas Bazán', 'CB', 56, 31], ['Blas Finardi', 'LB', 57, 23], ['Marcelo Bobadilla', 'CM', 57, 31],
-       ['Santiago Ibañez', 'RW', 56, 31], ['Guillermo Bassi', 'ST', 54, 27], ['Lucas Amud', 'CB', 56, 25],
-       ['Óscar Maidana', 'GK', 51, 26], ['Agustín Griego', 'CB', 53, 31], ['Iván Suárez', 'DM', 50, 30],
-       ['Rolando Serrano', 'CB', 51, 37]
      ] },
     { n: 'San Martín de Mendoza', s: 'SMM', c1: '#00A94F', c2: '#FFFFFF', str: 57, p: [
        ['Facundo Abraham', 'GK', 57, 30], ['Facundo Ruíz', 'RB', 57, 32], ['Sebastián Olivarez', 'CB', 59, 34],
@@ -283,7 +283,6 @@ window.LEAGUES.federala = {
      ] },
     { n: 'Atlético Escobar', s: 'AES', c1: '#E30613', c2: '#FFFFFF', str: 56, p: [] },
     { n: 'Huracán Las Heras', s: 'HLH', c1: '#D9241C', c2: '#FFFFFF', str: 59, p: [] },
-    { n: 'Cipolletti', s: 'CIP', c1: '#C8102E', c2: '#FFFFFF', str: 57, p: [] },
     { n: 'Independiente de Chivilcoy', s: 'ICH', c1: '#D52B1E', c2: '#FFFFFF', str: 57, p: [] },
     { n: 'Defensores de Villa Ramallo', s: 'DVR', c1: '#0B4EA2', c2: '#FFFFFF', str: 54, p: [] },
     { n: 'FADEP', s: 'FAD', c1: '#1B7A3D', c2: '#FFFFFF', str: 52, p: [] },

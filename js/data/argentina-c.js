@@ -33,6 +33,16 @@ window.LEAGUES.argentina4 = {
     { n: 'Puerto Nuevo', s: 'PNU', c1: '#111111', c2: '#FFFFFF', str: 50, p: [] },
     { n: 'Sacachispas (C)', s: 'SAC', c1: '#8B1A1A', c2: '#FFFFFF', str: 50, p: [] },
     { n: 'Sportivo Barracas', s: 'SBA', c1: '#C8102E', c2: '#FFD100', str: 48, p: [] },
+    { n: 'UAI Urquiza', s: 'UAI', c1: '#E30613', c2: '#FFFFFF', str: 54, p: [
+       ['Leonel Becerra', 'GK', 55, 21], ['Matías Alaniz', 'RB', 56, 27], ['Agustín Cáceres', 'CB', 55, 19],
+       ['Joaquín Ferrara', 'CB', 53, 21], ['Quimey Gaitán', 'LB', 54, 24], ['Mauricio Aguirre', 'DM', 55, 26],
+       ['Luciano Arcuri', 'CM', 53, 28], ['Lionel Forni', 'AM', 53, 20], ['Maximiliano Brito', 'RW', 53, 35],
+       ['Pablo Cáceres', 'ST', 56, 24], ['José Ingratti', 'LW', 56, 26], ['Augusto Bottini', 'GK', 51, 28],
+       ['Nahuel Menéndez', 'CB', 52, 32], ['Fransico Natale Oertly', 'LB', 50, 22], ['Elías Galli', 'CM', 50, 23],
+       ['Walter Naranjo', 'RW', 52, 25], ['Ramiro Scarcella', 'ST', 50, 24], ['Cristian Ordoñez', 'CB', 51, 31],
+       ['Eros Vera', 'GK', 46, 20], ['Ignacio Viain', 'GK', 49, 27], ['Santino Piccinetti', 'DM', 47, 22],
+       ['Federico Postel', 'CB', 48, 23]
+     ] },
     { n: 'Victoriano Arenas', s: 'VIC', c1: '#0057B8', c2: '#FFFFFF', str: 49, p: [] },
     { n: 'Yupanqui', s: 'YUP', c1: '#00843D', c2: '#FFFFFF', str: 49, p: [] },
     { n: 'Argentino de Rosario', s: 'ARO', c1: '#E30613', c2: '#FFD100', str: 49, p: [] },

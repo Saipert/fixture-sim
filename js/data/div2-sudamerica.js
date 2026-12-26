@@ -18,6 +18,16 @@ window.LEAGUES.argentina2 = {
        ['Juan Pablo Noce', 'GK', 53, 29], ['Germán Salort', 'GK', 51, 38], ['Facundo Sánchez', 'DM', 46, 23],
        ['Juan Ignacio Sills', 'CB', 55, 39]
      ] },
+    {
+      n: 'Aldosivi', s: 'ALD', c1: '#00A94F', c2: '#FFE600', p: [
+       ['Sebastián Moyano', 'GK', 65, 34], ['Rodrigo González', 'RB', 62, 25], ['Néstor Breitenbruch', 'CB', 64, 29],
+       ['Gonzalo Mottes', 'CB', 64, 27], ['Ignacio Guerrico', 'LB', 65, 26], ['Marcelo Esponda', 'DM', 60, 22],
+       ['Tobías Leiva', 'CM', 61, 21], ['Justo Giani', 'AM', 65, 26], ['Agustín Palavecino', 'RW', 62, 22],
+       ['Franco Rami', 'ST', 61, 22], ['Ayrton Preciado', 'LW', 63, 30], ['Jorge Carranza', 'GK', 64, 44],
+       ['Yonathan Cabral', 'CB', 61, 33], ['Fernando Román', 'LB', 60, 26], ['Federico Gino', 'CM', 61, 32],
+       ['Lautaro Chávez', 'AM', 59, 24], ['Tobías Cervera', 'ST', 59, 22], ['Matías García', 'LW', 62, 33]
+     ]
+    },
     { n: 'All Boys', s: 'ALLB', c1: '#FFFFFF', c2: '#000000', str: 61, p: [
        ['Nicolás Carrizo', 'GK', 59, 35], ['Felipe Coronel', 'RB', 60, 25], ['Maximiliano Coronel', 'CB', 63, 37],
        ['Yago De Vito', 'CB', 63, 25], ['Hernán Grana', 'LB', 63, 41], ['Nicolás Barrientos', 'DM', 60, 31],
@@ -37,6 +47,14 @@ window.LEAGUES.argentina2 = {
        ['Gonzalo Flores', 'RW', 55, 26], ['Facundo García', 'ST', 58, 21], ['Nahuel Iribarren', 'CB', 55, 38],
        ['Ramiro Martínez', 'GK', 54, 35], ['Facundo Lima', 'DM', 52, 20], ['Matías Pérez Acuña', 'CB', 54, 32],
        ['Patricio Pizarro', 'CB', 53, 26]
+     ] },
+    { n: 'Arsenal de Sarandí', s: 'ARS', c1: '#7EC0EE', c2: '#E30613', str: 63, p: [
+       ['Julián Lobelos', 'GK', 60, 27], ['Nicolás Brienzo', 'RB', 59, 28], ['Rodrigo Delvalle', 'CB', 59, 25],
+       ['Iván Cabrera', 'CB', 63, 23], ['Ramiro Cáceres', 'LB', 62, 21], ['Alexis Vega', 'DM', 75, 33],
+       ['Joaquín Ochoa', 'CM', 62, 30], ['Luciano Miño', 'AM', 63, 21], ['Uriel La Roza', 'RW', 60, 21],
+       ['Luca Duarte', 'ST', 62, 21], ['Dylan Cabral', 'LW', 63, 20], ['Federico Mekbel', 'GK', 56, 22],
+       ['Thiago Schiavulli', 'DM', 58, 23], ['Iván Peralta', 'LB', 58, 24], ['Talo Colletta', 'CM', 57, 23],
+       ['Matías Sosa', 'RW', 58, 25], ['Julián Ledesma', 'ST', 56, 21]
      ] },
     { n: 'Atlanta', s: 'ATL', c1: '#FFE500', c2: '#0068B4', str: 59, p: [
        ['Lautaro López Kaleniuk', 'GK', 58, 25], ['Dylan Argüello', 'RB', 59, 22], ['Lucas Carbone', 'CB', 58, 20],
@@ -58,6 +76,7 @@ window.LEAGUES.argentina2 = {
        ['Federico Losas', 'GK', 55, 24], ['Gastón Fernández', 'GK', 54, 26], ['Tomás Migliore', 'CB', 55, 22],
        ['Ezequiel Moya', 'CB', 55, 21]
      ] },
+    { n: 'Cipolletti', s: 'CIP', c1: '#C8102E', c2: '#FFFFFF', str: 57, p: [] },
     { n: 'Colón', s: 'COL', c1: '#E30613', c2: '#000000', str: 64, p: [
        ['Marcos Díaz', 'GK', 63, 25], ['Guillermo Ortíz', 'RB', 63, 31], ['Facundo Castet', 'CB', 62, 33],
        ['Gonzalo Bettini', 'CB', 65, 29], ['Brian Negro', 'LB', 64, 24], ['Zahir Yunis', 'DM', 66, 25],
@@ -77,16 +96,6 @@ window.LEAGUES.argentina2 = {
        ['Facundo Pons', 'RW', 56, 31], ['Gianluca Pugliese', 'ST', 54, 29], ['Bautista González', 'CB', 54, 26],
        ['Nicolás Nocetti', 'GK', 52, 26], ['Luciano Peraggini', 'GK', 51, 24], ['Ignacio Gutiérrez', 'CM', 50, 24],
        ['Simón Herrera', 'CM', 49, 22]
-     ] },
-    { n: 'Deportivo Madryn', s: 'MAD', c1: '#00A94F', c2: '#FFFFFF', str: 59, p: [
-       ['Yair Bonnín', 'GK', 57, 36], ['Facundo Giacopuzzi', 'RB', 58, 25], ['Nicolás Ortíz', 'CB', 59, 31],
-       ['Alejandro Gutiérrez', 'CB', 57, 31], ['Franco Godoy', 'LB', 60, 26], ['Estanislao Jara', 'DM', 58, 27],
-       ['Federico Recalde', 'CM', 61, 30], ['Yvo Calleros', 'AM', 60, 28], ['Elías Ayala', 'RW', 58, 25],
-       ['Ezequiel Montagna', 'ST', 61, 32], ['Juan Ignacio Peinipil', 'LW', 58, 24], ['Lucas Toffoletti', 'GK', 56, 22],
-       ['Diego Martínez', 'CB', 53, 34], ['Joaquín Obdrzalek', 'LB', 54, 26], ['Facundo Ospitaleche', 'CM', 53, 30],
-       ['Luis Silba', 'RW', 53, 36], ['Nazareno Solís', 'ST', 55, 32], ['Agustín Sosa', 'CB', 53, 26],
-       ['Roberto León', 'GK', 59, 25], ['Mauricio Nievas', 'GK', 53, 28], ['Matías Montero', 'GK', 52, 29],
-       ['Thiago Yossen', 'DM', 51, 22]
      ] },
     { n: 'Deportivo Maipú', s: 'MAI', c1: '#0068B4', c2: '#FFFFFF', str: 60, p: [
        ['Nahuel Galardi', 'GK', 61, 24], ['Arón Agüero', 'RB', 56, 24], ['Luciano Arnijas', 'CB', 60, 23],
@@ -108,6 +117,26 @@ window.LEAGUES.argentina2 = {
        ['Máximo Casalnuovo', 'GK', 56, 19], ['Joaquin Mancuso', 'GK', 53, 20], ['Francisco Flores', 'DM', 53, 24],
        ['Braian Salvareschi', 'CB', 53, 27]
      ] },
+    { n: 'Estudiantes de Río Cuarto', s: 'ERC', c1: '#FFFFFF', c2: '#0068B4', str: 62, p: [
+       ['Lucas Bruera', 'GK', 65, 29], ['Gonzalo Maffini', 'RB', 61, 33], ['Valentín Fenoglio', 'CB', 59, 23],
+       ['Juan Antonini', 'CB', 57, 27], ['Gonzalo González', 'LB', 61, 23], ['Alejandro Cabrera', 'DM', 61, 34],
+       ['Siro Rosané', 'CM', 64, 26], ['Tomás González', 'AM', 61, 28], ['Lucas González', 'RW', 68, 29],
+       ['Javier Ferreira', 'ST', 59, 34], ['Martín Garnerone', 'LW', 58, 28], ['Francisco Gualtieri', 'GK', 55, 23],
+       ['Matías Ruiz Díaz', 'CB', 57, 30], ['Fernando Rodríguez', 'LB', 58, 26], ['Francisco Romero', 'CM', 53, 27],
+       ['Yeison Moreno', 'RW', 53, 29], ['Mauro Valiente', 'ST', 55, 26], ['Facundo Cobos', 'CB', 55, 33],
+       ['Agustín Lastra', 'GK', 60, 25], ['Sergio Ojeda', 'DM', 53, 34], ['Matías Valenti', 'CB', 63, 24],
+       ['Raúl Lozano', 'CB', 66, 29]
+     ] },
+    { n: 'Excursionistas', s: 'EXC', c1: '#FFFFFF', c2: '#00A94F', str: 58, p: [
+       ['Nahuel Cajal', 'GK', 60, 29], ['Francisco Abre', 'RB', 59, 29], ['Rodrigo Arciero', 'CB', 58, 33],
+       ['Luciano Balbi', 'CB', 59, 37], ['Matías Cahais', 'LB', 57, 39], ['Nicolás Damiolini', 'DM', 57, 23],
+       ['Matías David', 'CM', 57, 26], ['Facundo Ferraro Costa', 'AM', 57, 25], ['Julián Alveira', 'RW', 57, 23],
+       ['Mateo Cardozo', 'ST', 56, 23], ['Alexis González', 'LW', 58, 22], ['Matías Escobar Marín', 'GK', 53, 23],
+       ['Horacio Igarzábal', 'CB', 55, 26], ['Ignacio Maizares', 'LB', 56, 24], ['Tobías García', 'CM', 53, 22],
+       ['Sergio González', 'RW', 67, 24], ['Matías Martínez', 'ST', 55, 30], ['Nicolás Mosca', 'CB', 57, 23],
+       ['Francisco Vergara', 'GK', 54, 25], ['Lucas Mulazzi', 'CB', 54, 27], ['Thiago Schiavulli', 'CB', 51, 23],
+       ['Miguel López', 'CM', 51, 38]
+     ] },
     { n: 'Ferro Carril Oeste', s: 'FER', c1: '#00A94F', c2: '#FFFFFF', str: 63, p: [
        ['Fernando Monetti', 'GK', 61, 37], ['Misael Tarón', 'RB', 62, 26], ['Federico Tévez', 'CB', 62, 27],
        ['Gustavo Canto', 'CB', 64, 32], ['Nazareno Kihm', 'LB', 64, 21], ['Tiago Esidín', 'DM', 65, 20],
@@ -128,16 +157,6 @@ window.LEAGUES.argentina2 = {
        ['Gonzalo Gómez', 'GK', 57, 40], ['Sebastián Sánchez', 'DM', 55, 38], ['Joaquín Vaquero', 'CB', 58, 23],
        ['Joaquín Varela', 'CB', 58, 29]
      ] },
-    { n: 'Nueva Chicago', s: 'CHI', c1: '#00A94F', c2: '#000000', str: 61, p: [
-       ['Lucas Berscé', 'GK', 60, 21], ['Diego Arroyo', 'RB', 56, 23], ['Damián Díaz', 'CB', 62, 21],
-       ['Guillermo Ferracuti', 'CB', 61, 35], ['Dylan Gissi', 'LB', 63, 35], ['Ramiro Balbuena', 'DM', 62, 26],
-       ['Evelio Cardozo', 'CM', 63, 25], ['Alejo González', 'AM', 63, 19], ['Lucas Ambrogio', 'RW', 59, 27],
-       ['Diego Barros', 'ST', 62, 21], ['Matías Bergara', 'LW', 61, 22], ['Luciano Jachfe', 'GK', 54, 25],
-       ['Federico Moreno', 'CB', 58, 25], ['Bruno Palazzo', 'LB', 56, 26], ['Germán Mansilla', 'CM', 57, 28],
-       ['Sebastián Cocimano', 'RW', 54, 26], ['Thiago Ocampo', 'ST', 55, 18], ['Gonzalo Paz', 'CB', 58, 33],
-       ['Facundo Masuero', 'GK', 61, 26], ['Gabriel Reta', 'CB', 54, 24], ['Ian Silveira', 'CB', 53, 20],
-       ['Gerónimo Velozo', 'DM', 52, 23]
-     ] },
     { n: 'Patronato', s: 'PAT', c1: '#E30613', c2: '#000000', str: 60, p: [
        ['Matías Caballero', 'GK', 57, 22], ['Facundo Díaz', 'RB', 60, 25], ['Gabriel Díaz', 'CB', 61, 23],
        ['Fernando Evangelista', 'CB', 58, 35], ['Nahuel Génez', 'LB', 62, 23], ['Agustín Araujo', 'DM', 59, 27],
@@ -157,6 +176,16 @@ window.LEAGUES.argentina2 = {
        ['Mauro Fernández', 'RW', 60, 37], ['Agustín Lavezzi', 'ST', 60, 30], ['Santiago Luna', 'CB', 59, 21],
        ['Gonzalo Marinelli', 'GK', 67, 37], ['Joaquín Novillo', 'DM', 55, 28], ['Agustín Ortega', 'CB', 57, 21],
        ['Thomas Ortega', 'CB', 64, 26]
+     ] },
+    { n: 'San Martín de Formosa', s: 'SMF', c1: '#E30613', c2: '#000000', str: 58, p: [
+       ['Kevin Humeler', 'GK', 57, 29], ['Adrián González', 'RB', 57, 31], ['Dylan Leiva', 'CB', 60, 30],
+       ['Nicolás Brienzo', 'CB', 56, 28], ['Maximiliano Denis', 'LB', 58, 27], ['Fabricio Illanes', 'DM', 58, 30],
+       ['Ricardo Tapia', 'CM', 58, 38], ['Gervasio Núñez', 'AM', 61, 38], ['Mauro Siergiejuk', 'RW', 61, 29],
+       ['Favio Durán', 'ST', 56, 31], ['Brian Peralta', 'LW', 59, 30], ['Facundo Tavoliere', 'GK', 55, 33],
+       ['Lucas Bazán', 'CB', 56, 31], ['Blas Finardi', 'LB', 57, 23], ['Marcelo Bobadilla', 'CM', 57, 31],
+       ['Santiago Ibañez', 'RW', 56, 31], ['Guillermo Bassi', 'ST', 54, 27], ['Lucas Amud', 'CB', 56, 25],
+       ['Óscar Maidana', 'GK', 51, 26], ['Agustín Griego', 'CB', 53, 31], ['Iván Suárez', 'DM', 50, 30],
+       ['Rolando Serrano', 'CB', 51, 37]
      ] },
     { n: 'San Martín de Tucumán', s: 'SMT', c1: '#E30613', c2: '#FFFFFF', str: 63, p: [
        ['Juan Jaime', 'GK', 64, 28], ['Rodrigo Ayala', 'RB', 61, 32], ['Nicolás Ferreyra', 'CB', 64, 33],
@@ -179,16 +208,6 @@ window.LEAGUES.argentina2 = {
        ['Christian del Carpio', 'CM', 49, 26]
      ] }
   ,
-    { n: 'Acassuso', s: 'ACA', c1: '#E30613', c2: '#FFFFFF', str: 57, p: [
-       ['Mariano Monllor', 'GK', 57, 37], ['Santiago Bellatti', 'RB', 60, 24], ['Santiago Borges', 'CB', 58, 24],
-       ['Joel Ghirardello', 'CB', 60, 31], ['Bruno Dordoni', 'LB', 56, 28], ['Ramiro Reynoso', 'DM', 57, 27],
-       ['Nahuel Petillo', 'CM', 55, 25], ['Joaquín Cancio', 'AM', 56, 23], ['Fabricio Sena', 'RW', 56, 21],
-       ['Alejo Sanabria', 'ST', 57, 22], ['Lucas Rey', 'LW', 56, 27], ['Gabriel Atamañuk', 'GK', 54, 30],
-       ['Lucas Pioli', 'CB', 56, 25], ['Álex Ruiz', 'LB', 52, 26], ['Patricio Pérez', 'CM', 55, 26],
-       ['Lázaro Romero', 'RW', 53, 31], ['David Escalante', 'ST', 55, 35], ['Nicolás Stepanovitch', 'CB', 54, 22],
-       ['Franco Cortés', 'DM', 51, 24], ['Natan Acosta', 'CB', 53, 23], ['Juan Ponce de León', 'CB', 52, 26],
-       ['Román Etcheverri', 'CB', 53, 23]
-     ] },
     { n: 'Almagro', s: 'ALM', c1: '#0057B8', c2: '#FFFFFF', str: 58, p: [
        ['Leonel Barrionuevo', 'GK', 57, 25], ['Lautaro Busto', 'RB', 56, 22], ['Leandro Figueredo', 'CB', 57, 23],
        ['Mariano Gancedo', 'CB', 61, 28], ['Martín García', 'LB', 59, 28], ['Tomás Castro Ponce', 'DM', 57, 25],
@@ -259,16 +278,6 @@ window.LEAGUES.argentina2 = {
        ['Federico Cosentino', 'GK', 54, 39], ['Adolfo Tallura', 'CB', 54, 39], ['Ivo Chaves', 'CM', 51, 33],
        ['Facundo Heredia', 'CM', 53, 27]
      ] },
-    { n: 'Güemes', s: 'GUE', c1: '#000000', c2: '#FFE500', str: 56, p: [
-       ['Miguel Acosta', 'GK', 55, 25], ['Mariano Bettini', 'RB', 55, 30], ['Matías Escudero', 'CB', 57, 38],
-       ['Lucas Galván', 'CB', 58, 23], ['Julián Gauna', 'LB', 58, 31], ['Thobías Arévalo', 'DM', 55, 26],
-       ['Miguel Ceccotti', 'CM', 57, 27], ['Lucas Chiozza', 'AM', 56, 24], ['Mauro Albertengo', 'RW', 56, 36],
-       ['Maximiliano Álvarez', 'ST', 56, 30], ['Germán Lesman', 'LW', 55, 36], ['Juan José Bobba', 'GK', 54, 25],
-       ['Fernando González', 'CB', 51, 38], ['Walter Juárez', 'LB', 54, 28], ['Tomás Federico', 'CM', 53, 28],
-       ['Tomás Martínez', 'RW', 66, 24], ['Pablo Palacios Alvarenga', 'ST', 52, 38], ['Jeremías Kruger', 'CB', 52, 25],
-       ['Mauro Leguiza', 'GK', 49, 33], ['Nahuel Pezzini', 'GK', 48, 30], ['Federico López', 'DM', 49, 37],
-       ['Brian Machuca', 'CB', 51, 31]
-     ] },
     { n: 'Los Andes', s: 'LAN', c1: '#FFFFFF', c2: '#E30613', str: 57, p: [
        ['Marko Brey', 'GK', 60, 21], ['Lucas Barrientos', 'RB', 56, 21], ['Agustín Bellone', 'CB', 57, 33],
        ['Matías Benardoni', 'CB', 57, 23], ['Gabriel Carrasco', 'LB', 56, 29], ['Lautaro Álvarez', 'DM', 55, 22],
@@ -309,16 +318,6 @@ window.LEAGUES.argentina2 = {
        ['Jonathan Rougier', 'GK', 50, 39], ['Guido Pache', 'CB', 50, 22], ['Valentín Perales', 'DM', 49, 31],
        ['Martín Szumik', 'CB', 51, 22]
      ] },
-    { n: 'San Miguel', s: 'SMI', c1: '#FFE500', c2: '#E30613', str: 57, p: [
-       ['Juan Manuel Lungarzo', 'GK', 57, 34], ['Damián Adín', 'RB', 60, 29], ['Santiago Albornós', 'CB', 56, 22],
-       ['Iván Antunes', 'CB', 58, 28], ['Facundo Cardozo', 'LB', 58, 31], ['Brahian Alemán', 'DM', 57, 37],
-       ['Tiago Cravero', 'CM', 57, 24], ['Jorge Ferrero', 'AM', 57, 34], ['Emanuel Dening', 'RW', 56, 38],
-       ['Tomás Jerez', 'ST', 58, 23], ['Agustín Lavezzi', 'LW', 55, 30], ['Mateo Reynoso', 'GK', 52, 23],
-       ['Álvaro Cazula', 'CB', 56, 30], ['Sebastián Corda', 'LB', 53, 31], ['Jorge Juárez', 'CM', 52, 30],
-       ['Bruno Nasta', 'RW', 53, 33], ['Claudio Salto', 'ST', 51, 31], ['Ariel Kippes', 'CB', 52, 32],
-       ['Daniel Sappa', 'GK', 51, 31], ['Peter Martínez Grance', 'DM', 51, 27], ['Leandro Ortiz', 'CB', 53, 19],
-       ['Ezequiel Parnisari', 'CB', 51, 36]
-     ] },
     { n: 'San Telmo', s: 'STE', c1: '#000000', c2: '#FFFFFF', str: 56, p: [
        ['Joaquín Enrico', 'GK', 55, 25], ['Carlos Casas', 'RB', 55, 22], ['Lautaro César', 'CB', 57, 25],
        ["Gonzalo Dell'Aquila", 'CB', 58, 25], ['Santiago Fernández', 'LB', 52, 22], ['Franco Aguirre', 'DM', 55, 27],
@@ -352,16 +351,6 @@ window.LEAGUES.argentina2 = {
      ] }
   ,
     {
-      n: 'Godoy Cruz', s: 'GDC', c1: '#0068B4', c2: '#FFFFFF', p: [
-       ['Franco Petroli', 'GK', 68, 27], ['Leonardo Jara', 'RB', 64, 34], ['Federico Rasmussen', 'CB', 66, 33],
-       ['Mateo Mendoza', 'CB', 64, 20], ['Andrés Meli', 'LB', 63, 24], ['M. González', 'DM', 59, 21],
-       ['Pol Fernández', 'CM', 69, 33], ['Mariano Santiago', 'AM', 59, 24], ['Facundo Altamira', 'RW', 63, 23],
-       ['Nahuel Ulariaga', 'ST', 63, 23], ['Bastián Yáñez', 'LW', 63, 24], ['Roberto Ramírez', 'GK', 64, 28],
-       ['Tomás Rossi', 'CB', 61, 26], ['Juan Morán', 'LB', 59, 18], ['Gonzalo Abrego', 'CM', 66, 25],
-       ['Misael Sosa', 'RW', 62, 23], ['Leovino Martínez Dupuy', 'ST', 61, 24], ['Nicolás Fernández', 'CM', 65, 27]
-     ]
-    },
-    {
       n: 'San Martín de San Juan', s: 'SMSJ', c1: '#00A94F', c2: '#FFFFFF', p: [
        ['Matías Borgogno', 'GK', 60, 26], ['Rodrigo Cáseres', 'RB', 59, 27], ['Alejandro Molina', 'CB', 59, 27],
        ['Luciano Recalde', 'CB', 61, 27], ['Damián Adín', 'LB', 60, 20], ['Dante Álvarez', 'DM', 62, 25],
@@ -389,6 +378,36 @@ window.LEAGUES.brasileirao2 = {
        ['Cássio', 'GK', 61, 24], ['Dalberson', 'GK', 60, 29], ['Mariano', 'CB', 68, 40],
        ['Paulinho', 'CB', 67, 22]
      ] },
+    {
+      n: 'Botafogo', s: 'BOT', c1: '#000000', c2: '#FFFFFF', p: [
+       ['Pierrino Faria', 'GK', 76, 37], ['Lúcio Corteijo', 'RB', 76, 33], ['Vieirundinho', 'CB', 78, 33],
+       ['Davi Parrela', 'CB', 76, 25], ['Alam Lindeiro', 'LB', 75, 29], ['Edercinho Sepa', 'DM', 74, 25],
+       ['Claudiano Sobrino', 'DM', 74, 29], ['Ronaldo Cabrais', 'AM', 83, 29], ['Murilo Sancha', 'RW', 74, 33],
+       ['Jadson Vidigal', 'ST', 72, 29], ['Michildo Melo', 'LW', 67, 33], ['Adrian Scitto', 'GK', 74, 29],
+       ['Roberto Soira', 'CB', 74, 29], ['Heitorsinho Padilha', 'LB', 74, 29], ['José Mirazar', 'AM', 74, 29],
+       ['Kaíqundo Calado', 'RB', 75, 29], ['Paulão Junqueiras', 'ST', 71, 25], ['Juliano Mascarinhas', 'DM', 73, 29]
+     ]
+    },
+    { n: 'Chapecoense', s: 'CHA', c1: '#00A94F', c2: '#FFFFFF', str: 67, p: [
+       ['Rafael Santos', 'GK', 63, 37], ['Marcos Vinícius', 'RB', 69, 29], ['Doma', 'CB', 66, 28],
+       ['João Paulo', 'CB', 69, 29], ['Mancha', 'LB', 68, 25], ['João Vitor', 'DM', 66, 28],
+       ['Robert Santos', 'CM', 67, 23], ['Giovanni Augusto', 'AM', 68, 37], ['Marcinho', 'RW', 66, 31],
+       ['Yannick Bolasie', 'ST', 66, 37], ['Neto Pessôa', 'LW', 67, 32], ['Wellington', 'GK', 62, 19],
+       ['Rafael Thyere', 'CB', 63, 33], ['Kauan Faria', 'LB', 64, 23], ['Bruno Matias', 'CM', 63, 27],
+       ['Maurício Garcez', 'RW', 65, 29], ['João Bom', 'ST', 61, 21], ['Gustavo Talles', 'CB', 62, 23],
+       ['Anderson', 'GK', 66, 28], ['Matheus Aurélio', 'GK', 59, 27], ['Victor Caetano', 'DM', 60, 29],
+       ['Everton', 'CB', 60, 31]
+     ] },
+    {
+      n: 'Internacional', s: 'INT', c1: '#E30613', c2: '#FFFFFF', p: [
+       ['Gabri Prestão', 'GK', 76, 29], ['Adnan Vidual', 'RB', 76, 29], ['Tony Abranjes', 'CB', 77, 33],
+       ['Zervandro', 'CB', 75, 25], ['Gerson Armão', 'LB', 75, 25], ['Sidney Pessinho', 'DM', 74, 29],
+       ['Elias Fontoira', 'DM', 71, 29], ['Nicolás Formido', 'AM', 70, 25], ['Gustavo Pastinho', 'ST', 64, 29],
+       ['Hélton Celanova', 'ST', 69, 29], ['Gusinho Marquenho', 'AM', 69, 25], ['Jairo Farnias', 'GK', 67, 25],
+       ['Eltson Marques', 'CB', 68, 29], ['Enzo Merques', 'LB', 70, 29], ['Fabrio Farinha', 'AM', 70, 29],
+       ['Diogo Parrela', 'RB', 68, 29], ['Gus Outomouro', 'ST', 68, 29], ['Luan Sendeiro', 'DM', 67, 29]
+     ]
+    },
     { n: 'Londrina', s: 'LDA', c1: '#0057B8', c2: '#FFFFFF', str: 62, p: [
        ['Arthur', 'GK', 69, 29], ['Daniel Santos', 'RB', 59, 23], ['Breno', 'CB', 61, 22],
        ['Gustavo Salomão', 'CB', 60, 29], ['Thiago Ennes', 'LB', 59, 30], ['Pedro Cacho', 'DM', 64, 27],
@@ -489,16 +508,6 @@ window.LEAGUES.brasileirao2 = {
        ['Rodrigo Andrade', 'CM', 60, 29], ['Baldória', 'CM', 62, 21], ['Régis', 'CM', 61, 34],
        ['Jean Carlos', 'CM', 69, 21]
      ] },
-    { n: 'Novorizontino', s: 'NOV', c1: '#FFE500', c2: '#000000', str: 61, p: [
-       ['Airton', 'GK', 62, 32], ['Rodrigo Soares', 'RB', 61, 34], ['Rafael Donato', 'CB', 63, 37],
-       ['Patrick', 'CB', 55, 27], ['Gabriel Correia', 'LB', 62, 20], ['Jean Irmer', 'DM', 62, 32],
-       ['Luís Oyama', 'CM', 61, 29], ['Willian Farias', 'AM', 59, 37], ['Pablo Dyego', 'RW', 61, 32],
-       ['Lucca', 'ST', 61, 36], ['Robson', 'LW', 60, 35], ['Marcelo', 'GK', 53, 26],
-       ['Dantas', 'CB', 55, 22], ['Igor Formiga', 'LB', 55, 27], ['Fábio Matheus', 'CM', 55, 23],
-       ['Adriano Bispo', 'RW', 56, 21], ['Bruno José', 'ST', 55, 28], ['Renato Palm', 'CB', 56, 35],
-       ['Jordi', 'GK', 53, 33], ['Enzo Rocha', 'CB', 54, 21], ['César Martins', 'DM', 52, 34],
-       ['Patrick Brey', 'CB', 52, 29]
-     ] },
     { n: 'Operário Ferroviário', s: 'OPE', c1: '#000000', c2: '#FFFFFF', str: 62, p: [
        ['Elias', 'GK', 62, 31], ['Diogo Mateus', 'RB', 64, 33], ['Jaime Giraldo', 'CB', 63, 28],
        ['Ryan Santos', 'CB', 61, 22], ['Jhemerson', 'LB', 62, 29], ['Índio', 'DM', 62, 34],
@@ -519,15 +528,15 @@ window.LEAGUES.brasileirao2 = {
        ['William', 'GK', 58, 28], ['Emerson Santos', 'DM', 55, 31], ['João Gabriel', 'CB', 59, 21],
        ['Vicente Concha', 'CB', 55, 25]
      ] },
-    { n: 'Vila Nova', s: 'VIL', c1: '#E30613', c2: '#FFFFFF', str: 61, p: [
-       ['Kauã Paes', 'GK', 62, 20], ['Elias', 'RB', 60, 27], ['Walisson Maia', 'CB', 60, 35],
-       ['Bernardo Schappo', 'CB', 62, 27], ['Dodô', 'LB', 59, 25], ['João Vieira', 'DM', 62, 29],
-       ['Ralf', 'CM', 61, 42], ['Paulinho', 'AM', 62, 28], ['Vinícius Paiva', 'RW', 58, 25],
-       ['Gabriel Poveda', 'ST', 61, 28], ['Gabriel Silva', 'LW', 67, 27], ['Halls', 'GK', 55, 27],
-       ['Tiago Pagnussat', 'CB', 54, 36], ['Willian Formiga', 'LB', 56, 31], ['Arilson', 'CM', 57, 33],
-       ['Bruno Mendes', 'RW', 56, 32], ['Gustavo Pajé', 'ST', 57, 21], ['Higor', 'CB', 57, 22],
-       ['Maurício Kozlinski', 'GK', 52, 35], ['Lucas Sena', 'CB', 55, 25], ['Igor Henrique', 'DM', 53, 35],
-       ['Marcondes', 'CB', 54, 33]
+    { n: 'Remo', s: 'REM', c1: '#0057B8', c2: '#FFFFFF', str: 67, p: [
+       ['Marcelo Rangel', 'GK', 67, 38], ['Matheus Alexandre', 'RB', 65, 27], ['Thalisson', 'CB', 69, 24],
+       ['Léo Andrade', 'CB', 66, 28], ['Marllon', 'LB', 68, 34], ['Giovanni Pavani', 'DM', 68, 30],
+       ['Patrick', 'CM', 62, 34], ['Patrick de Paula', 'AM', 70, 27], ['Carlinhos', 'RW', 68, 29],
+       ['Jáderson', 'ST', 68, 26], ['Alef Manga', 'LW', 64, 32], ['Ygor Vinhas', 'GK', 62, 32],
+       ['Cristian Tassano', 'CB', 60, 30], ['Duplexe Tchamba', 'LB', 70, 28], ['Leonel Picco', 'CM', 68, 28],
+       ['Gabriel Taliari', 'RW', 63, 29], ['Yago Pikachu', 'ST', 62, 34], ['Braian Cufré', 'CB', 67, 30],
+       ['Ivan', 'GK', 61, 29], ['Kayky Almeida', 'DM', 59, 21], ['Marcelinho', 'CB', 61, 28],
+       ['Mayk', 'CB', 62, 27]
      ] },
     { n: 'São Bernardo', s: 'SBE', c1: '#FFE500', c2: '#000000', str: 60, p: [
        ['Alex Alves', 'GK', 59, 21], ['Rodrigo Ferreira', 'RB', 59, 28], ['Hélder', 'CB', 58, 28],
@@ -550,28 +559,6 @@ window.LEAGUES.brasileirao2 = {
        ['João Victor', 'RW', 65, 22], ['Alejandro Martínez', 'ST', 61, 29], ['Willian Machado', 'CB', 63, 30],
        ['Keiller', 'GK', 59, 30], ['Bruno Ferreira', 'GK', 58, 32], ['Nicolas', 'CB', 66, 17],
        ['Éder', 'CB', 61, 31]
-     ]
-    },
-    {
-      n: 'Fortaleza', s: 'FOR', c1: '#0057B8', c2: '#E30613', p: [
-       ['Vítor Angulho', 'GK', 68, 29], ['Tony Muttinho', 'RB', 70, 29], ['Caio Nunson', 'CB', 72, 25],
-       ['Mardial Cunha', 'CB', 72, 25], ['Luisinho Conradi', 'LB', 69, 25], ['Edval Anton', 'DM', 72, 29],
-       ['Ansel Barni', 'DM', 68, 25], ['Kauã Abranches', 'AM', 70, 29], ['Sevinho Santos', 'ST', 67, 25],
-       ['Calegarcinho', 'ST', 70, 37], ['Bernardo Motinho', 'RB', 69, 29], ['Luciano Cacheira', 'GK', 67, 29],
-       ['Lourival Dinisco', 'CB', 69, 25], ['Jonaldo Monteiro', 'LB', 68, 25], ['Patricio Alagoano', 'AM', 68, 29],
-       ['Marlinito Dias', 'DM', 68, 29], ['Eltildo Bessa', 'ST', 68, 29], ['Vitor Marlão', 'LB', 68, 29]
-     ]
-    },
-    {
-      n: 'Juventude', s: 'JUV', c1: '#00A94F', c2: '#FFFFFF', p: [
-       ['Gustavo', 'GK', 70, 33], ['Ewerthon', 'RB', 64, 26], ['Wilker Ángel', 'CB', 64, 33],
-       ['Cipriano', 'CB', 65, 24], ['Felipinho', 'LB', 63, 29], ['Kelvi', 'DM', 61, 24],
-       ['Jádson', 'CM', 62, 33], ['Dudu Vieira', 'AM', 65, 32], ['Maurício Garcez', 'RW', 63, 29],
-       ['Gilberto', 'ST', 62, 37], ['Giovanny', 'LW', 65, 29], ['Marcão', 'GK', 72, 34],
-       ['Abner', 'CB', 61, 22], ['Alan Ruschel', 'LB', 59, 37], ['Mandaca', 'CM', 59, 25],
-       ['Matheus Babi', 'RW', 59, 29], ['Gabriel Taliari', 'ST', 62, 29], ['Rodrigo Sam', 'CB', 61, 31],
-       ['Ruan Carneiro', 'GK', 55, 36], ['Kawan', 'CB', 56, 23], ['Marcos Paulo', 'CB', 58, 23],
-       ['Yan Souto', 'DM', 55, 25]
      ]
     },
     {

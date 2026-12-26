@@ -9,7 +9,7 @@
    Generado el 2026-09-16 · 1065 clubes.
    ========================================================================= */
 window.PLANTILLAS_2627 = {
-  "argentina2|Acassuso": [
+  "argentina3|Acassuso": [
     ["Mariano Monllor","GK",57,37], ["Santiago Bellatti","RB",60,24], ["Joel Ghirardello","CB",60,31],
     ["Natan Acosta","CB",60,23], ["Santiago Borges","LB",62,24], ["Ramiro Reynoso","DM",57,27],
     ["Nahuel Petillo","CM",55,25], ["Joaquín Cancio","AM",56,23], ["Fabricio Sena","RW",56,21],
@@ -204,7 +204,7 @@ window.PLANTILLAS_2627 = {
     ["Ramiro Rúmbolo","AM",46,23], ["Emiliano Vecchio","DM",45,38], ["Guillermo Villalba","LW",44,30],
     ["Franco Sassone","RW",39,21], ["Francisco Tcherkaski","ST",39,21]
   ],
-  "argentina2|Deportivo Madryn": [
+  "argentina|Deportivo Madryn": [
     ["Roberto León","GK",59,25], ["Rodrigo Ayala","RB",59,32], ["Nicolás Ortíz","CB",57,31],
     ["Alejandro Gutiérrez","CB",55,31], ["Franco Godoy","LB",58,26], ["Nicolás Barrientos","DM",58,31],
     ["Federico Recalde","CM",59,30], ["Yvo Calleros","AM",58,28], ["Elías Ayala","RW",56,25],
@@ -296,7 +296,7 @@ window.PLANTILLAS_2627 = {
     ["Ivo Chaves","CM",50,33], ["Nicolás Rinaldi","CM",50,33], ["Rubén Villarreal","AM",46,35],
     ["Daniel Villalva","RW",42,34]
   ],
-  "argentina2|Godoy Cruz": [
+  "argentina|Godoy Cruz": [
     ["Juan Strumia","GK",63,27], ["Lucas Arce","RB",62,29], ["Diego Viera","CB",71,35],
     ["Francisco Gerometta","CB",64,27], ["Leandro Quiroz","LB",60,22], ["Agustín Villalobos","DM",61,23],
     ["Juan Andrada","CM",65,31], ["Vicente Poggi","AM",68,24], ["Fabricio Oviedo","RW",60,22],
@@ -310,7 +310,7 @@ window.PLANTILLAS_2627 = {
     ["Martín Pino","ST",50,28], ["Matías Funes","CB",49,21], ["Exequiel Tejada","DM",49,21],
     ["Willian Riquelme","RW",47,24], ["Bruno Barrionuevo","LW",46,21]
   ],
-  "argentina2|Güemes": [
+  "federala|Güemes": [
     ["Mauro Leguiza","GK",56,33], ["Mariano Bettini","RB",51,30], ["Lucas Galván","CB",54,23],
     ["Matías Escudero","CB",53,38], ["Julián Gauna","LB",54,31], ["Tomás Rojas","DM",54,29],
     ["Fernando González","CM",56,38], ["Nicolás Juárez","AM",54,30], ["Lautaro Rodríguez","RW",59,22],
@@ -367,7 +367,7 @@ window.PLANTILLAS_2627 = {
     ["Lautaro Moyano","AM",41,22], ["Santiago Rosales","CM",41,31], ["Nicolás Ruíz","CM",39,20],
     ["Nicolás Soria","DM",38,22], ["Rodrigo Salinas","LW",38,40]
   ],
-  "argentina2|Nueva Chicago": [
+  "argentina3|Nueva Chicago": [
     ["Facundo Masuero","GK",59,26], ["Román Zalazar","RB",76,21], ["Damián Díaz","CB",60,21],
     ["Guillermo Ferracuti","CB",59,35], ["Dylan Gissi","LB",61,35], ["Javier Pereyra","DM",65,26],
     ["Evelio Cardozo","CM",61,25], ["Alejo González","AM",61,19], ["Lucas Ambrogio","RW",57,27],
@@ -455,7 +455,7 @@ window.PLANTILLAS_2627 = {
     ["Lucas Frias","DM",46,25], ["Lucas Ferrazano","RB",45,25], ["Enzo Cejas","CM",45,25],
     ["Gonzalo Gutiérrez","CM",45,25], ["Octavio Zamora","AM",45,25], ["Julián De Camilo","RW",45,25]
   ],
-  "argentina2|San Miguel": [
+  "argentina3|San Miguel": [
     ["Gabriela Silva","GK",60,27], ["Morena Barreiro","RB",51,25], ["Jazmin Villar","CB",59,22],
     ["Sebastián Corda","CB",53,31], ["Camil Marín","LB",61,28], ["Celeste Vargas","DM",57,37],
     ["Ariadna García","CM",58,32], ["Nerea Gimenez","AM",61,27], ["Matías Rojas","RW",64,35],
@@ -539,7 +539,7 @@ window.PLANTILLAS_2627 = {
     ["Diego Roberts","AM",48,25], ["Facundo Valdez","CB",47,23], ["Tomas Bugallo","CM",47,26],
     ["Ezequiel Madariaga","RW",44,23], ["Marcelo Vega","CM",40,40]
   ],
-  "argentina3|Arsenal de Sarandí": [
+  "argentina2|Arsenal de Sarandí": [
     ["Julián Lobelos","GK",60,27], ["Damián Pérez","RB",62,38], ["Iván Cabrera","CB",63,23],
     ["Rodrigo Delvalle","CB",59,25], ["Ramiro Cáceres","LB",62,21], ["Alexis Vega","DM",75,33],
     ["Joaquín Ochoa","CM",62,30], ["Luciano Miño","AM",63,21], ["Uriel La Roza","RW",60,21],
@@ -647,7 +647,7 @@ window.PLANTILLAS_2627 = {
     ["Ciro Sineiro","DM",44,23], ["Nahuel Casasola","DM",41,25], ["Diego Cabrera","CM",38,22],
     ["Tomás Bernal","CM",38,23], ["Nadir Zeineddin","RW",36,26], ["Guillermo Ojeda","DM",35,35]
   ],
-  "argentina3|Excursionistas": [
+  "argentina2|Excursionistas": [
     ["Nahuel Cajal","GK",58,29], ["Francisco Abre","RB",57,29], ["Luciano Balbi","CB",57,37],
     ["Rodrigo Arciero","CB",56,33], ["Matías Martínez","LB",60,30], ["Thiago Schiavulli","DM",56,23],
     ["Matías David","CM",55,26], ["Matías Fernández","AM",62,25], ["Julián Alveira","RW",55,23],
@@ -754,7 +754,7 @@ window.PLANTILLAS_2627 = {
     ["Facundo Rubén Elorga","CB",45,37], ["Antonio Peralta","CM",44,25], ["Marcelo Scatolaro","AM",44,41],
     ["Facundo Macarof","AM",42,31], ["Kevin Daniel Dubini","CM",40,41]
   ],
-  "argentina3|UAI Urquiza": [
+  "argentina4|UAI Urquiza": [
     ["Leonel Becerra","GK",53,21], ["Matías Alaniz","RB",54,27], ["Agustín Cáceres","CB",53,19],
     ["Joaquín Ferrara","CB",51,21], ["Valentín Rodríguez","LB",58,25], ["Nahuel Ríos","DM",56,24],
     ["Alexis Vázquez","CM",54,30], ["Lucas Silva","AM",59,23], ["Maximiliano Brito","RW",51,35],
@@ -794,7 +794,7 @@ window.PLANTILLAS_2627 = {
     ["Bryan Schmidt","LW",41,25], ["Wilson Gómez","RW",40,25], ["Angel Emanuel Luna","CM",40,25],
     ["Nahuel Luna","ST",38,25], ["Matías Brianese","RW",38,25]
   ],
-  "argentina|Aldosivi": [
+  "argentina2|Aldosivi": [
     ["Lucas Rodríguez","GK",63,33], ["Elías López","RB",60,26], ["Guillermo Enrique","CB",65,26],
     ["Braian Cufré","CB",63,30], ["Matías Godoy","LB",63,24], ["Francisco Perruzzi","DM",62,25],
     ["Franco Leys","CM",63,33], ["Lucas Castro","AM",66,37], ["Andrés Chávez","RW",52,35],
@@ -936,7 +936,7 @@ window.PLANTILLAS_2627 = {
     ["Bautista Kociubinski","CM",63,25], ["Benjamín Sagües Barreiro","ST",63,19], ["Adolfo Gaich","ST",60,27],
     ["Fabricio Pérez","LW",59,21], ["Franco Basualdo","CM",58,19], ["Franco Domínguez Ávila","LW",57,19]
   ],
-  "argentina|Estudiantes de Río Cuarto": [
+  "argentina2|Estudiantes de Río Cuarto": [
     ["Lucas Bruera","GK",64,29], ["Gonzalo Maffini","RB",60,33], ["Raúl Lozano","CB",65,29],
     ["Valentín Fenoglio","CB",58,23], ["Matías Valenti","LB",66,24], ["Alejandro Cabrera","DM",60,34],
     ["Gabriel Alanís","CM",70,32], ["Tomás González","AM",60,28], ["Yeison Moreno","RW",52,29],
@@ -1048,15 +1048,15 @@ window.PLANTILLAS_2627 = {
     ["Jerónimo Gómez Mattar","CM",52,18]
   ],
   "argentina|Platense": [
-    ["Carlos López","GK",69,32], ["Gregory González","RB",67,30], ["Elías García","CB",75,30],
-    ["Samuel Pozantes","CB",68,25], ["Willy Christian","LB",65,21], ["Eduardo Urbina","DM",62,22],
-    ["Ilce Barahona","CM",68,28], ["Ofir Padilla","AM",68,27], ["Erick Puerto","RW",66,25],
-    ["Aldo Fajardo","ST",64,29], ["Nahuel Luna","LW",63,30], ["Javier Orobio","GK",66,30],
-    ["Everest Lagos","CM",68,24], ["Alexander Álvarez","CM",68,18], ["Sandro Cárcamo","GK",66,43],
-    ["Jesús Mena","CB",66,35], ["Pavel Jhonson","CB",65,22], ["Marco Reyes","CM",64,24],
-    ["Manuel Salinas","CM",63,31], ["Ángelo Morales","LB",62,19], ["Cristhian Hernández","DM",62,27],
-    ["Brandon Santos","AM",59,22], ["Yoel Castillo","ST",59,26], ["Yeison Arriola","LW",57,18],
-    ["Georgie Welcome","RW",55,41], ["Osman Rodríguez","ST",53,28]
+    ["Juan Pablo Cozzani","GK",70,28], ["Juan Ignacio Saborido","RB",65,28], ["Ignacio Vázquez","CB",70,29],
+    ["Víctor Cuesta","CB",68,38], ["Tomás Silva","LB",65,23], ["Iván Gómez","DM",70,29],
+    ["Martín Barrios","CM",69,27], ["Bautista Merlini","AM",69,31], ["Guido Mainero","RW",68,31],
+    ["Nicolás Federico López","ST",70,33], ["Gastón Togni","LW",69,29], ["Brian Bustos","GK",64,30],
+    ["Gonzalo Goñi","CB",66,28], ["Eugenio Raggio","CB",64,25], ["Agustín Lagos","RB",64,25],
+    ["Mateo Mendía","LB",63,22], ["Franco Zapiola","AM",68,25], ["Leonardo Heredia","AM",67,30],
+    ["Felipe Bussio","CM",64,22], ["Santiago Dalmasso","CM",63,22], ["Augusto Lotti","ST",68,30],
+    ["Juan Carlos Gauto","RW",66,22], ["Héctor Bobadilla","LW",64,25], ["Luciano Giménez","RW",64,26],
+    ["Gonzalo Lencina","ST",64,29]
   ],
   "argentina|Racing Club": [
     ["Facundo Cambeses","GK",74,29], ["Nazareno Colombo","RB",73,27], ["Marcos Rojo","CB",77,36],
@@ -1990,7 +1990,7 @@ window.PLANTILLAS_2627 = {
     ["Yamil Asad","RW",61,32], ["Marcelo Henrique","CB",60,21], ["Max","AM",60,25],
     ["Alan Empereur","DM",59,32], ["Ruan Oliveira","CM",54,26], ["Lucas Cardoso","LW",51,26]
   ],
-  "brasileirao2|Fortaleza": [
+  "brasileirao|Fortaleza": [
     ["Magrão","GK",70,26], ["Tinga","RB",69,33], ["Diogo Barbosa","CB",75,34],
     ["Eros Mancuso","CB",69,27], ["Moisés","LB",75,30], ["Pol Fernández","DM",78,35],
     ["Emmanuel Martínez","CM",72,32], ["Pedro Augusto","AM",67,29], ["Allanzinho","RW",61,26],
@@ -2016,7 +2016,7 @@ window.PLANTILLAS_2627 = {
     ["Zé Hugo","RW",52,27], ["Facundo Barceló","ST",51,33], ["Arthur Caíke","LW",50,34],
     ["Halerrandrio","ST",49,20]
   ],
-  "brasileirao2|Juventude": [
+  "brasileirao|Juventude": [
     ["Marcão","GK",72,34], ["Ewerthon","RB",61,26], ["Cipriano","CB",62,24],
     ["Wilker Ángel","CB",61,33], ["Alan Ruschel","LB",56,37], ["Felipinho","DM",70,29],
     ["Jean Carlos","CM",68,34], ["Dudu Vieira","AM",62,32], ["Maurício Garcez","RW",62,29],
@@ -2046,7 +2046,7 @@ window.PLANTILLAS_2627 = {
     ["Rafael Longuine","CM",45,36], ["Giancarlo","CM",45,27], ["Iago Teles","ST",45,26],
     ["De Latorre","AM",43,21], ["Daniel Amorim","LW",43,37]
   ],
-  "brasileirao2|Novorizontino": [
+  "brasileirao|Novorizontino": [
     ["Lucas Ribeiro","GK",64,26], ["Jhilmar Lora","RB",60,24], ["Marlon","CB",70,29],
     ["Luiz Otávio","CB",64,38], ["Sander","LB",61,36], ["Diego Galo","DM",52,25],
     ["Luís Oyama","CM",57,29], ["Tavinho","AM",52,25], ["Antony","RW",77,25],
@@ -2108,7 +2108,7 @@ window.PLANTILLAS_2627 = {
     ["Guilherme Queiróz","RW",47,25], ["Vanderlei","GK",46,25], ["Augusto","LB",46,25],
     ["Lucas Rian","LW",45,25], ["Pará","CB",45,25], ["Felipe Azevedo","ST",44,25]
   ],
-  "brasileirao2|Vila Nova": [
+  "brasileirao|Vila Nova": [
     ["Kauã Paes","GK",60,20], ["Dodô","RB",77,25], ["Walisson Maia","CB",58,35],
     ["Higor","CB",55,22], ["Bernardo Schappo","LB",67,27], ["João Vieira","DM",60,29],
     ["Igor Henrique","CM",59,35], ["Paulinho","AM",67,28], ["Gabriel Silva","RW",72,27],
@@ -2159,7 +2159,7 @@ window.PLANTILLAS_2627 = {
     ["Mateo Sanabria","ST",60,22,"ARG"], ["Roger Gabriel","CM",59,19,"BRA"], ["Willian José","LW",55,35,"BRA"],
     ["Everaldo","LW",55,35,"BRA"], ["Dell","ST",55,18,"BRA"], ["Ruan Pablo","RW",54,18,"BRA"]
   ],
-  "brasileirao|Botafogo": [
+  "brasileirao2|Botafogo": [
     ["Gabriel Batista","GK",78,28,"BRA"], ["Nahuel Ferraresi","RB",78,28,"VEN"], ["Arthur Chaves","CB",79,25,"BRA"],
     ["Lucas Monzón","CB",76,25,"URU"], ["Mateo Ponte","LB",77,23,"URU"], ["Wallace Davi","DM",66,19,"BRA"],
     ["Cristian Medina","CM",76,24,"ARG"], ["Huguinho","AM",66,19,"BRA"], ["Lucas Villalba","RW",73,25,"URU"],
@@ -2172,7 +2172,7 @@ window.PLANTILLAS_2627 = {
     ["Júnior Santos","ST",66,32,"BRA"], ["Vitinho","CM",65,27,"BRA"], ["Álvaro Montoro","AM",65,19,"ARG"],
     ["Kawan","CB",61,23,"BRA"], ["Kadir Barría","RW",58,19,"PAN"]
   ],
-  "brasileirao|Chapecoense": [
+  "brasileirao2|Chapecoense": [
     ["Anderson","GK",67,28,"BRA"], ["Marcos Vinícius","RB",69,29,"BRA"], ["Doma","CB",66,28,"BRA"],
     ["Rafael Thyere","CB",63,33,"BRA"], ["João Paulo","LB",70,29,"BRA"], ["João Vitor","DM",66,28,"BRA"],
     ["Robert Santos","CM",67,23,"BRA"], ["Jean Carlos","AM",71,34,"BRA"], ["Marcinho","RW",66,31,"BRA"],
@@ -2274,7 +2274,7 @@ window.PLANTILLAS_2627 = {
     ["Tiaguinho","DM",57,18], ["Cristian Pavón","ST",57,30], ["José Enamorado","LW",57,27],
     ["Gabriel Mec","CM",56,18], ["Martin Braithwaite","ST",53,35], ["Roger","LW",49,18]
   ],
-  "brasileirao|Internacional": [
+  "brasileirao2|Internacional": [
     ["Sergio Rochet","GK",69,25], ["Braian Aguirre","RB",66,22], ["Alisson","CB",86,32],
     ["Félix Torres","CB",75,25], ["Matheus Bahia","LB",66,25], ["Rodrigo Villagra","DM",71,25],
     ["Paulinho","CM",66,30], ["Matheus Cunha","AM",84,26], ["Kayky","RW",67,25],
@@ -2333,7 +2333,7 @@ window.PLANTILLAS_2627 = {
     ["Vinicinho","RW",58,22,"BRA"], ["Agustín Sant'Anna","DM",56,29,"URU"], ["José Herrera","RB",56,23,"ARG"],
     ["Gustavo Reis","GK",55,21,"BRA"], ["Henry Mosquera","RW",55,25,"COL"]
   ],
-  "brasileirao|Remo": [
+  "brasileirao2|Remo": [
     ["Marcelo Rangel","GK",65,38,"BRA"], ["Matheus Alexandre","RB",64,27,"BRA"], ["Thalisson","CB",67,24,"BRA"],
     ["Braian Cufré","CB",65,30,"ARG"], ["Duplexe Tchamba","LB",68,28,"CMR"], ["Giovanni Pavani","DM",66,30,"BRA"],
     ["Leonel Picco","CM",66,28,"ARG"], ["Patrick de Paula","AM",69,27,"BRA"], ["Carlinhos","RW",66,29,"BRA"],
@@ -5667,7 +5667,7 @@ window.PLANTILLAS_2627 = {
     ["Agustín Stancato","CM",54,27], ["Antú Hernández","CM",54,31], ["Santiago Llanos","CM",53,21],
     ["Nahuel Colmenares","RW",44,22]
   ],
-  "federala|San Martín de Formosa": [
+  "argentina2|San Martín de Formosa": [
     ["Kevin Humeler","GK",55,29], ["Nicolás Brienzo","RB",57,28], ["Dylan Leiva","CB",58,30],
     ["Lucas Bazán","CB",54,31], ["Maximiliano Denis","LB",56,27], ["Fabricio Illanes","DM",56,30],
     ["Ricardo Tapia","CM",56,38], ["Ariel Vega","AM",64,29], ["Mauro Siergiejuk","RW",59,29],

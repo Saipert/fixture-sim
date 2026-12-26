@@ -25,15 +25,37 @@ window.LEAGUES.brasileirao = {
      ]
     },
     {
-      n: 'Botafogo', s: 'BOT', c1: '#000000', c2: '#FFFFFF', p: [
-       ['Pierrino Faria', 'GK', 76, 37], ['Lúcio Corteijo', 'RB', 76, 33], ['Vieirundinho', 'CB', 78, 33],
-       ['Davi Parrela', 'CB', 76, 25], ['Alam Lindeiro', 'LB', 75, 29], ['Edercinho Sepa', 'DM', 74, 25],
-       ['Claudiano Sobrino', 'DM', 74, 29], ['Ronaldo Cabrais', 'AM', 83, 29], ['Murilo Sancha', 'RW', 74, 33],
-       ['Jadson Vidigal', 'ST', 72, 29], ['Michildo Melo', 'LW', 67, 33], ['Adrian Scitto', 'GK', 74, 29],
-       ['Roberto Soira', 'CB', 74, 29], ['Heitorsinho Padilha', 'LB', 74, 29], ['José Mirazar', 'AM', 74, 29],
-       ['Kaíqundo Calado', 'RB', 75, 29], ['Paulão Junqueiras', 'ST', 71, 25], ['Juliano Mascarinhas', 'DM', 73, 29]
+      n: 'Fortaleza', s: 'FOR', c1: '#0057B8', c2: '#E30613', p: [
+       ['Vítor Angulho', 'GK', 68, 29], ['Tony Muttinho', 'RB', 70, 29], ['Caio Nunson', 'CB', 72, 25],
+       ['Mardial Cunha', 'CB', 72, 25], ['Luisinho Conradi', 'LB', 69, 25], ['Edval Anton', 'DM', 72, 29],
+       ['Ansel Barni', 'DM', 68, 25], ['Kauã Abranches', 'AM', 70, 29], ['Sevinho Santos', 'ST', 67, 25],
+       ['Calegarcinho', 'ST', 70, 37], ['Bernardo Motinho', 'RB', 69, 29], ['Luciano Cacheira', 'GK', 67, 29],
+       ['Lourival Dinisco', 'CB', 69, 25], ['Jonaldo Monteiro', 'LB', 68, 25], ['Patricio Alagoano', 'AM', 68, 29],
+       ['Marlinito Dias', 'DM', 68, 29], ['Eltildo Bessa', 'ST', 68, 29], ['Vitor Marlão', 'LB', 68, 29]
      ]
     },
+    {
+      n: 'Juventude', s: 'JUV', c1: '#00A94F', c2: '#FFFFFF', p: [
+       ['Gustavo', 'GK', 70, 33], ['Ewerthon', 'RB', 64, 26], ['Wilker Ángel', 'CB', 64, 33],
+       ['Cipriano', 'CB', 65, 24], ['Felipinho', 'LB', 63, 29], ['Kelvi', 'DM', 61, 24],
+       ['Jádson', 'CM', 62, 33], ['Dudu Vieira', 'AM', 65, 32], ['Maurício Garcez', 'RW', 63, 29],
+       ['Gilberto', 'ST', 62, 37], ['Giovanny', 'LW', 65, 29], ['Marcão', 'GK', 72, 34],
+       ['Abner', 'CB', 61, 22], ['Alan Ruschel', 'LB', 59, 37], ['Mandaca', 'CM', 59, 25],
+       ['Matheus Babi', 'RW', 59, 29], ['Gabriel Taliari', 'ST', 62, 29], ['Rodrigo Sam', 'CB', 61, 31],
+       ['Ruan Carneiro', 'GK', 55, 36], ['Kawan', 'CB', 56, 23], ['Marcos Paulo', 'CB', 58, 23],
+       ['Yan Souto', 'DM', 55, 25]
+     ]
+    },
+    { n: 'Novorizontino', s: 'NOV', c1: '#FFE500', c2: '#000000', str: 61, p: [
+       ['Airton', 'GK', 62, 32], ['Rodrigo Soares', 'RB', 61, 34], ['Rafael Donato', 'CB', 63, 37],
+       ['Patrick', 'CB', 55, 27], ['Gabriel Correia', 'LB', 62, 20], ['Jean Irmer', 'DM', 62, 32],
+       ['Luís Oyama', 'CM', 61, 29], ['Willian Farias', 'AM', 59, 37], ['Pablo Dyego', 'RW', 61, 32],
+       ['Lucca', 'ST', 61, 36], ['Robson', 'LW', 60, 35], ['Marcelo', 'GK', 53, 26],
+       ['Dantas', 'CB', 55, 22], ['Igor Formiga', 'LB', 55, 27], ['Fábio Matheus', 'CM', 55, 23],
+       ['Adriano Bispo', 'RW', 56, 21], ['Bruno José', 'ST', 55, 28], ['Renato Palm', 'CB', 56, 35],
+       ['Jordi', 'GK', 53, 33], ['Enzo Rocha', 'CB', 54, 21], ['César Martins', 'DM', 52, 34],
+       ['Patrick Brey', 'CB', 52, 29]
+     ] },
     {
       n: 'RB Bragantino', s: 'BGT', c1: '#E30613', c2: '#FFFFFF', p: [
        ['Cleiton', 'GK', 63, 29], ['Guzmán Rodríguez', 'RB', 65, 26], ['Eduardo Santos', 'CB', 66, 29],
@@ -97,16 +119,6 @@ window.LEAGUES.brasileirao = {
      ]
     },
     {
-      n: 'Internacional', s: 'INT', c1: '#E30613', c2: '#FFFFFF', p: [
-       ['Gabri Prestão', 'GK', 76, 29], ['Adnan Vidual', 'RB', 76, 29], ['Tony Abranjes', 'CB', 77, 33],
-       ['Zervandro', 'CB', 75, 25], ['Gerson Armão', 'LB', 75, 25], ['Sidney Pessinho', 'DM', 74, 29],
-       ['Elias Fontoira', 'DM', 71, 29], ['Nicolás Formido', 'AM', 70, 25], ['Gustavo Pastinho', 'ST', 64, 29],
-       ['Hélton Celanova', 'ST', 69, 29], ['Gusinho Marquenho', 'AM', 69, 25], ['Jairo Farnias', 'GK', 67, 25],
-       ['Eltson Marques', 'CB', 68, 29], ['Enzo Merques', 'LB', 70, 29], ['Fabrio Farinha', 'AM', 70, 29],
-       ['Diogo Parrela', 'RB', 68, 29], ['Gus Outomouro', 'ST', 68, 29], ['Luan Sendeiro', 'DM', 67, 29]
-     ]
-    },
-    {
       n: 'Mirassol', s: 'MIR', c1: '#FFE600', c2: '#00A94F', p: [
        ['Walter', 'GK', 71, 39], ['Lucas Oliveira', 'RB', 70, 30], ['Willian Machado', 'CB', 69, 30],
        ['Reinaldo', 'CB', 69, 37], ['Victor Luís', 'LB', 67, 33], ['Yuri Lara', 'DM', 68, 32],
@@ -160,6 +172,16 @@ window.LEAGUES.brasileirao = {
        ['Sandeiro Leal', 'AM', 69, 25], ['Ever Corredeira', 'ST', 70, 29], ['Ever Sineiro', 'AM', 69, 25]
      ]
     },
+    { n: 'Vila Nova', s: 'VIL', c1: '#E30613', c2: '#FFFFFF', str: 61, p: [
+       ['Kauã Paes', 'GK', 62, 20], ['Elias', 'RB', 60, 27], ['Walisson Maia', 'CB', 60, 35],
+       ['Bernardo Schappo', 'CB', 62, 27], ['Dodô', 'LB', 59, 25], ['João Vieira', 'DM', 62, 29],
+       ['Ralf', 'CM', 61, 42], ['Paulinho', 'AM', 62, 28], ['Vinícius Paiva', 'RW', 58, 25],
+       ['Gabriel Poveda', 'ST', 61, 28], ['Gabriel Silva', 'LW', 67, 27], ['Halls', 'GK', 55, 27],
+       ['Tiago Pagnussat', 'CB', 54, 36], ['Willian Formiga', 'LB', 56, 31], ['Arilson', 'CM', 57, 33],
+       ['Bruno Mendes', 'RW', 56, 32], ['Gustavo Pajé', 'ST', 57, 21], ['Higor', 'CB', 57, 22],
+       ['Maurício Kozlinski', 'GK', 52, 35], ['Lucas Sena', 'CB', 55, 25], ['Igor Henrique', 'DM', 53, 35],
+       ['Marcondes', 'CB', 54, 33]
+     ] },
     {
       n: 'Vitória', s: 'VIT', c1: '#E30613', c2: '#000000', p: [
        ['Márcio Velinha', 'GK', 68, 33], ['Ricky Guerreda', 'RB', 72, 29], ['Kel Perinho', 'CB', 74, 29],
@@ -181,16 +203,6 @@ window.LEAGUES.brasileirao = {
        ['Matheus Soares', 'GK', 67, 21], ['Lucas Esquivel', 'CB', 67, 25], ['Dudu', 'CB', 66, 29],
        ['Jádson', 'CM', 65, 33]
      ] },
-    { n: 'Chapecoense', s: 'CHA', c1: '#00A94F', c2: '#FFFFFF', str: 67, p: [
-       ['Rafael Santos', 'GK', 63, 37], ['Marcos Vinícius', 'RB', 69, 29], ['Doma', 'CB', 66, 28],
-       ['João Paulo', 'CB', 69, 29], ['Mancha', 'LB', 68, 25], ['João Vitor', 'DM', 66, 28],
-       ['Robert Santos', 'CM', 67, 23], ['Giovanni Augusto', 'AM', 68, 37], ['Marcinho', 'RW', 66, 31],
-       ['Yannick Bolasie', 'ST', 66, 37], ['Neto Pessôa', 'LW', 67, 32], ['Wellington', 'GK', 62, 19],
-       ['Rafael Thyere', 'CB', 63, 33], ['Kauan Faria', 'LB', 64, 23], ['Bruno Matias', 'CM', 63, 27],
-       ['Maurício Garcez', 'RW', 65, 29], ['João Bom', 'ST', 61, 21], ['Gustavo Talles', 'CB', 62, 23],
-       ['Anderson', 'GK', 66, 28], ['Matheus Aurélio', 'GK', 59, 27], ['Victor Caetano', 'DM', 60, 29],
-       ['Everton', 'CB', 60, 31]
-     ] },
     { n: 'Coritiba', s: 'CFC', c1: '#00A94F', c2: '#FFFFFF', str: 68, p: [
        ['Pedro Morisco', 'GK', 69, 22], ['Tinga', 'RB', 66, 33], ['Maicon', 'CB', 69, 38],
        ['Rodrigo Moledo', 'CB', 67, 39], ['Felipe Jonatan', 'LB', 66, 28], ['Wallisson', 'DM', 67, 29],
@@ -201,15 +213,5 @@ window.LEAGUES.brasileirao = {
        ['Pedro Rangel', 'GK', 62, 26], ['Benassi', 'GK', 62, 23], ['Gabriel Leite', 'GK', 62, 39],
        ['Bruno Melo', 'DM', 59, 34]
      ] },
-    { n: 'Remo', s: 'REM', c1: '#0057B8', c2: '#FFFFFF', str: 67, p: [
-       ['Marcelo Rangel', 'GK', 67, 38], ['Matheus Alexandre', 'RB', 65, 27], ['Thalisson', 'CB', 69, 24],
-       ['Léo Andrade', 'CB', 66, 28], ['Marllon', 'LB', 68, 34], ['Giovanni Pavani', 'DM', 68, 30],
-       ['Patrick', 'CM', 62, 34], ['Patrick de Paula', 'AM', 70, 27], ['Carlinhos', 'RW', 68, 29],
-       ['Jáderson', 'ST', 68, 26], ['Alef Manga', 'LW', 64, 32], ['Ygor Vinhas', 'GK', 62, 32],
-       ['Cristian Tassano', 'CB', 60, 30], ['Duplexe Tchamba', 'LB', 70, 28], ['Leonel Picco', 'CM', 68, 28],
-       ['Gabriel Taliari', 'RW', 63, 29], ['Yago Pikachu', 'ST', 62, 34], ['Braian Cufré', 'CB', 67, 30],
-       ['Ivan', 'GK', 61, 29], ['Kayky Almeida', 'DM', 59, 21], ['Marcelinho', 'CB', 61, 28],
-       ['Mayk', 'CB', 62, 27]
-     ] }
   ]
 };

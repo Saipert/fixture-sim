@@ -5,16 +5,6 @@ window.LEAGUES.argentina = {
   pool: 'latam', squadSize: 17,
   teams: [
     {
-      n: 'Aldosivi', s: 'ALD', c1: '#00A94F', c2: '#FFE600', p: [
-       ['Sebastián Moyano', 'GK', 65, 34], ['Rodrigo González', 'RB', 62, 25], ['Néstor Breitenbruch', 'CB', 64, 29],
-       ['Gonzalo Mottes', 'CB', 64, 27], ['Ignacio Guerrico', 'LB', 65, 26], ['Marcelo Esponda', 'DM', 60, 22],
-       ['Tobías Leiva', 'CM', 61, 21], ['Justo Giani', 'AM', 65, 26], ['Agustín Palavecino', 'RW', 62, 22],
-       ['Franco Rami', 'ST', 61, 22], ['Ayrton Preciado', 'LW', 63, 30], ['Jorge Carranza', 'GK', 64, 44],
-       ['Yonathan Cabral', 'CB', 61, 33], ['Fernando Román', 'LB', 60, 26], ['Federico Gino', 'CM', 61, 32],
-       ['Lautaro Chávez', 'AM', 59, 24], ['Tobías Cervera', 'ST', 59, 22], ['Matías García', 'LW', 62, 33]
-     ]
-    },
-    {
       n: 'Argentinos Juniors', s: 'AAAJ', c1: '#E30613', c2: '#FFFFFF', p: [
        ['Diego Rodríguez', 'GK', 73, 36], ['Leandro Lozano', 'RB', 73, 26], ['Fabián Álvarez', 'CB', 73, 25],
        ['E. Godoy', 'CB', 69, 31], ['Luciano Sánchez', 'LB', 68, 31], ['Federico Fattori', 'DM', 75, 32],
@@ -94,6 +84,16 @@ window.LEAGUES.argentina = {
        ['Agustín Hausch', 'ST', 58, 22], ['Juan Miritello', 'ST', 65, 26], ['David Barbona', 'AM', 67, 30]
      ]
     },
+    { n: 'Deportivo Madryn', s: 'MAD', c1: '#00A94F', c2: '#FFFFFF', str: 59, p: [
+       ['Yair Bonnín', 'GK', 57, 36], ['Facundo Giacopuzzi', 'RB', 58, 25], ['Nicolás Ortíz', 'CB', 59, 31],
+       ['Alejandro Gutiérrez', 'CB', 57, 31], ['Franco Godoy', 'LB', 60, 26], ['Estanislao Jara', 'DM', 58, 27],
+       ['Federico Recalde', 'CM', 61, 30], ['Yvo Calleros', 'AM', 60, 28], ['Elías Ayala', 'RW', 58, 25],
+       ['Ezequiel Montagna', 'ST', 61, 32], ['Juan Ignacio Peinipil', 'LW', 58, 24], ['Lucas Toffoletti', 'GK', 56, 22],
+       ['Diego Martínez', 'CB', 53, 34], ['Joaquín Obdrzalek', 'LB', 54, 26], ['Facundo Ospitaleche', 'CM', 53, 30],
+       ['Luis Silba', 'RW', 53, 36], ['Nazareno Solís', 'ST', 55, 32], ['Agustín Sosa', 'CB', 53, 26],
+       ['Roberto León', 'GK', 59, 25], ['Mauricio Nievas', 'GK', 53, 28], ['Matías Montero', 'GK', 52, 29],
+       ['Thiago Yossen', 'DM', 51, 22]
+     ] },
     {
       n: 'Deportivo Riestra', s: 'RIE', c1: '#000000', c2: '#FFFFFF', p: [
        ['Ignacio Arce', 'GK', 71, 33], ['Nicolás Sansotre', 'RB', 63, 31], ['Miguel Barbieri', 'CB', 68, 31],
@@ -122,6 +122,16 @@ window.LEAGUES.argentina = {
        ['Jan Hurtado', 'ST', 67, 25], ['Alejandro Sosa', 'AM', 66, 22], ['Luis Ingolotti', 'GK', 66, 25],
        ['Germán Conti', 'CB', 69, 31], ['Matías Melluso', 'LB', 68, 27], ['Leandro Mamut', 'CM', 62, 21],
        ['Alejandro Piedrahita', 'RW', 66, 22], ['Sebastián Lomónaco', 'ST', 66, 26], ['Norberto Briasco', 'LW', 66, 29]
+     ]
+    },
+    {
+      n: 'Godoy Cruz', s: 'GDC', c1: '#0068B4', c2: '#FFFFFF', p: [
+       ['Franco Petroli', 'GK', 68, 27], ['Leonardo Jara', 'RB', 64, 34], ['Federico Rasmussen', 'CB', 66, 33],
+       ['Mateo Mendoza', 'CB', 64, 20], ['Andrés Meli', 'LB', 63, 24], ['M. González', 'DM', 59, 21],
+       ['Pol Fernández', 'CM', 69, 33], ['Mariano Santiago', 'AM', 59, 24], ['Facundo Altamira', 'RW', 63, 23],
+       ['Nahuel Ulariaga', 'ST', 63, 23], ['Bastián Yáñez', 'LW', 63, 24], ['Roberto Ramírez', 'GK', 64, 28],
+       ['Tomás Rossi', 'CB', 61, 26], ['Juan Morán', 'LB', 59, 18], ['Gonzalo Abrego', 'CM', 66, 25],
+       ['Misael Sosa', 'RW', 62, 23], ['Leovino Martínez Dupuy', 'ST', 61, 24], ['Nicolás Fernández', 'CM', 65, 27]
      ]
     },
     {
@@ -186,12 +196,12 @@ window.LEAGUES.argentina = {
     },
     {
       n: 'Platense', s: 'PLA', c1: '#8B4513', c2: '#FFFFFF', p: [
-       ['Alberto Desábato', 'GK', 68, 35], ['Raúl Lozano', 'RB', 66, 27], ['Ignacio Vázquez', 'CB', 69, 28],
-       ['Edgar Elizalde', 'CB', 66, 25], ['Jonathan Bay', 'LB', 66, 32], ['Leonel Picco', 'DM', 66, 26],
-       ['Mauro Luna Diale', 'CM', 69, 26], ['Santiago Toloza', 'AM', 67, 22], ['Ignacio Schor', 'RW', 67, 24],
-       ['Augusto Lotti', 'ST', 68, 29], ['Franco Zapiola', 'LW', 67, 24], ['Federico Losas', 'GK', 55, 23],
-       ['Goñi​ Goñi', 'CB', 64, 26], ['Tomás Silva', 'LB', 59, 22], ['Enzo Roldán', 'CM', 64, 24],
-       ['Guido Mainero', 'RW', 66, 30], ['Nicolás Orsini', 'ST', 67, 30], ['Rodrigo Herrera', 'DM', 64, 24]
+       ['Juan Pablo Cozzani','GK',70,28], ['Juan Ignacio Saborido','RB',65,28], ['Ignacio Vázquez','CB',70,29],
+       ['Víctor Cuesta','CB',68,38], ['Tomás Silva','LB',65,23], ['Iván Gómez','DM',70,29],
+       ['Martín Barrios','CM',69,27], ['Bautista Merlini','AM',69,31], ['Guido Mainero','RW',68,31],
+       ['Nicolás Federico López','ST',70,33], ['Gastón Togni','LW',69,29], ['Brian Bustos','GK',64,30],
+       ['Gonzalo Goñi','CB',66,28], ['Eugenio Raggio','CB',64,25], ['Agustín Lagos','RB',64,25],
+       ['Mateo Mendía','LB',63,22], ['Franco Zapiola','AM',68,25], ['Leonardo Heredia','AM',67,30]
      ]
     },
     {
@@ -285,16 +295,6 @@ window.LEAGUES.argentina = {
      ]
     }
   ,
-    { n: 'Estudiantes de Río Cuarto', s: 'ERC', c1: '#FFFFFF', c2: '#0068B4', str: 62, p: [
-       ['Lucas Bruera', 'GK', 65, 29], ['Gonzalo Maffini', 'RB', 61, 33], ['Valentín Fenoglio', 'CB', 59, 23],
-       ['Juan Antonini', 'CB', 57, 27], ['Gonzalo González', 'LB', 61, 23], ['Alejandro Cabrera', 'DM', 61, 34],
-       ['Siro Rosané', 'CM', 64, 26], ['Tomás González', 'AM', 61, 28], ['Lucas González', 'RW', 68, 29],
-       ['Javier Ferreira', 'ST', 59, 34], ['Martín Garnerone', 'LW', 58, 28], ['Francisco Gualtieri', 'GK', 55, 23],
-       ['Matías Ruiz Díaz', 'CB', 57, 30], ['Fernando Rodríguez', 'LB', 58, 26], ['Francisco Romero', 'CM', 53, 27],
-       ['Yeison Moreno', 'RW', 53, 29], ['Mauro Valiente', 'ST', 55, 26], ['Facundo Cobos', 'CB', 55, 33],
-       ['Agustín Lastra', 'GK', 60, 25], ['Sergio Ojeda', 'DM', 53, 34], ['Matías Valenti', 'CB', 63, 24],
-       ['Raúl Lozano', 'CB', 66, 29]
-     ] },
     { n: 'Gimnasia de Mendoza', s: 'GIMM', c1: '#FFFFFF', c2: '#000000', str: 67, p: [
        ['Santiago Roggero', 'GK', 62, 25], ['Diego Mondino', 'RB', 64, 32], ['Matías Recalde', 'CB', 66, 29],
        ['Ezequiel Muñoz', 'CB', 70, 36], ['Imanol González', 'LB', 62, 28], ['Nahuel Barboza', 'DM', 62, 27],
