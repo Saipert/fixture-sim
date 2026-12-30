@@ -1,5 +1,6 @@
 /* Mapa de escudos reales: uid de equipo -> archivo en logos/ */
 window.CREST_MAP = {
+ "laliga2#Cultural Leonesa": "logos/la-liga2/cultural_leonesa.png",
  "peru#Carlos A. Mannucci": "logos/liga-1-peru/mannucci.png",
  "peru#Universidad San Martín": "logos/liga-1-peru/universidad_san_martin.png",
  "bolivia#Wilstermann": "logos/liga-boliviana/jorge_wilstermann.png",
