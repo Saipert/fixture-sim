@@ -1,5 +1,8 @@
 /* Mapa de escudos reales: uid de equipo -> archivo en logos/ */
 window.CREST_MAP = {
+ "peru#Carlos A. Mannucci": "logos/liga-1-peru/mannucci.png",
+ "peru#Universidad San Martín": "logos/liga-1-peru/universidad_san_martin.png",
+ "bolivia#Wilstermann": "logos/liga-boliviana/jorge_wilstermann.png",
  "venezuela#Barquisimeto SC": "logos/liga-futve/barquisimeto.png",
  "bolivia#San Juan": "logos/liga-boliviana/san_juan.png",
  "bolivia#Real Potosí": "logos/liga-boliviana/real_potosi.png",
@@ -611,7 +614,6 @@ window.CREST_MAP = {
  "peru#Sport Boys": "logos/liga-1-peru/sportboys.png",
  "peru#Sporting Cristal": "logos/liga-1-peru/sportingcristal.png",
  "peru#Universitario": "logos/liga-1-peru/universitario.png",
- "peru#UTC": "logos/liga-1-peru/utc.png",
  "bolivia#ABB": "logos/liga-boliviana/abb.png",
  "bolivia#Always Ready": "logos/liga-boliviana/always_ready.png",
  "bolivia#Aurora": "logos/liga-boliviana/aurora.png",
@@ -909,7 +911,6 @@ window.CREST_MAP = {
  "chile#Everton de Viña": "logos/primera-chile/everton.png",
  "ecuador#Leones del Norte": "logos/liga-pro-ecuador/leones.png",
  "paraguay#Nacional de Asunción": "logos/liga-paraguaya/nacional.png",
- "peru#UTC Cajamarca": "logos/liga-1-peru/cajamarca.png",
  "peru#Deportivo Moquegua": "logos/liga-1-peru/moquegua.png",
  "peru#Sport Huancayo": "logos/liga-1-peru/huancayo.png",
  "venezuela#Academia Puerto Cabello": "logos/liga-futve/academia.png",

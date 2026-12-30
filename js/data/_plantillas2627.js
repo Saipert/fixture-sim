@@ -9,6 +9,19 @@
    Generado el 2026-09-16 · 1065 clubes.
    ========================================================================= */
 window.PLANTILLAS_2627 = {
+  "bolivia|Wilstermann": [
+    ["Lucas Salinas","GK",56,25], ["Leonel Pozo","RB",59,20], ["Gonzalo Castillo","CB",60,36],
+    ["Alejandro Polo","CB",60,22], ["Andrés Padilla","LB",63,21], ["Wilder Soto","DM",58,22],
+    ["Luis Serrano","CM",60,28], ["Andy Velásquez","AM",60,19], ["Israel Rocabado","RW",57,20],
+    ["Alfredo Aliaga","ST",61,19], ["Alexander Sosa","LW",59,25], ["Mateo Olivera","GK",56,20],
+    ["Matías Delgadillo","LB",60,21], ["Claudio Ancieta","CB",58,23], ["Miguel Escobar","CM",57,31],
+    ["Pablo Laredo","CB",56,33], ["Oscar Flores","LB",56,21], ["Shavi Lizarazu","CB",55,25],
+    ["Sebastián Flores","CM",55,20], ["Thomas Monterrubianessi","ST",55,27], ["Leonel Urquieta","GK",54,30],
+    ["Diego Roca","CB",54,26], ["Erick Veizaga","CM",54,19], ["Sergio Andia","DM",53,19],
+    ["Axel Mendoza","CB",53,31], ["Santiago Zotes","GK",52,22], ["Johan Perea","RW",52,25],
+    ["Ronald Cuéllar","ST",49,21], ["Josué Vargas","RW",49,24], ["Jhojan Vargas","ST",49,21],
+    ["Gabriel Montaño","DM",47,20], ["Diego Flores","DM",44,26], ["Edward Zenteno Jr.","CM",43,19]
+  ],
   "argentina3|Acassuso": [
     ["Mariano Monllor","GK",57,37], ["Santiago Bellatti","RB",60,24], ["Joel Ghirardello","CB",60,31],
     ["Natan Acosta","CB",60,23], ["Santiago Borges","LB",62,24], ["Ramiro Reynoso","DM",57,27],
@@ -9869,16 +9882,6 @@ window.PLANTILLAS_2627 = {
     ["Carlos Salgado","CB",51,18], ["Cristian Benavente","AM",51,32], ["Tomás Dulanto","GK",50,18],
     ["Duham Ballumbrosio","CB",50,18], ["Cristiano da Silva","LB",48,33], ["Juan Manuel Cuesta","LW",47,24],
     ["Yamir del Valle","CM",46,20], ["Jair Moretti","ST",41,19]
-  ],
-  "peru|UTC Cajamarca": [
-    ["Ángelo Campos","GK",58,33], ["Manuel Ganoza","CB",51,27], ["Junior Huerto","CB",51,27],
-    ["Piero Serra","CB",46,29], ["Francesco Cavagna","LB",49,26], ["Luis Arce","DM",55,31],
-    ["Marcos Lliuya","CM",51,34], ["Joshua Cantt","AM",52,23], ["Adolfo Muñoz","RW",64,27],
-    ["Marlon de Jesús","ST",53,35], ["Bruno Duarte","LW",64,30], ["Ignacio Barrios","GK",56,32],
-    ["Abdiel Arroyo","LW",52,33], ["Jhosep Núñez","RW",51,23], ["David Dioses","DM",51,30],
-    ["Michel Rasmussen","RW",49,27], ["Santiago Gálvez","ST",49,22], ["David Camacho","ST",49,28],
-    ["Koichi Aparicio","LB",48,25], ["Arquímedes Figuera","CM",47,37], ["Luis Garro","LB",47,30],
-    ["Gilmar Paredes","CB",46,23], ["Dylan Caro","CB",45,27], ["Ricardo Bettocchi","GK",44,25]
   ],
   "peru|Universitario": [
     ["Jhefferson Rodríguez","GK",62,22], ["Paolo Reyna","RB",62,23], ["Williams Riveros","CB",60,32],

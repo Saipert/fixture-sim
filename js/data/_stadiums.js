@@ -6,6 +6,7 @@
    partido en casa y, con ella, parte del presupuesto.
    ========================================================================= */
 window.STADIUMS = {
+  "bolivia|Wilstermann": { est: "Félix Capriles", cap: 32000 },
   "argentina2|All Boys": { est: "Islas Malvinas", cap: 21500 },
   "argentina2|Almagro": { est: "Tres de Febrero", cap: 13000 },
   "argentina2|Almirante Brown": { est: "Fragata Presidente Sarmiento", cap: 25000 },
@@ -728,8 +729,6 @@ window.STADIUMS = {
   "peru|Sport Boys": { est: "Miguel Grau", cap: 17000 },
   "peru|Sport Huancayo": { est: "Huancayo", cap: 20000 },
   "peru|Sporting Cristal": { est: "", cap: 10350 },
-  "peru|UTC": { est: "Héroes de San Ramón", cap: 18000 },
-  "peru|UTC Cajamarca": { est: "Héroes de San Ramón", cap: 18000 },
   "polonia|Cracovia": { est: "Józef Piłsudski", cap: 15016 },
   "polonia|GKS Katowice": { est: "Arena Katowice", cap: 15048 },
   "polonia|Górnik Zabrze": { est: "Estadio Ernest Pohl", cap: 24563 },
